@@ -116,3 +116,13 @@ def test_drawing_again_is_a_new_purchase(make_rig):
     assert len(rig.jobs("clip")) == 2, "a new picture needs a new clip"
     rig.do(projects.redo, pid, 2, None, 4, rig.settings)
     assert rig.run_to(pid, "done", "needs_budget") == "needs_budget"
+
+
+def test_a_step_that_fails_saves_nothing(make_rig):
+    rig = make_rig()
+    pid = rig.project(cap=8, draw=False)
+    with pytest.raises(RuntimeError):
+        with rig.db.tx() as c:
+            ledger.hold(c, pid, "j", "k1", 4, 1)
+            raise RuntimeError("the power went out")
+    assert rig.money(pid) == (0, 0)

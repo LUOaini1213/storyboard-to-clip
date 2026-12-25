@@ -147,3 +147,6 @@ for a public service.
   Chosen: 640 x 384 pixels, 4 steps. The time limit alone would allow larger pictures. Memory is the reason to stay small:
   the first compile of a larger size may not fit beside other programs.
 * The plain name "GPU" could have picked the second graphics chip of this computer, so the program looks for the built-in one by type.
+* 2026-12-25, after the first ten storyboards and before any picture of the batch: two questions had been cut off in the middle, because
+  the program kept only 18 words. The limit is now 30. One storyboard followed "two blue hands" in place of two friends, so the
+  instruction for the main character is now more exact. All ten storyboards were then written again. No pass mark was changed.

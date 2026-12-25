@@ -148,7 +148,7 @@ class ModelWriter:
 
     def questions(self, idea):
         def check(raw):
-            items = [tidy(q, 18) + "?" for q in (q.rstrip("? ") for q in raw["questions"]) if q.strip()][:2]
+            items = [tidy(q, 30) + "?" for q in (q.rstrip("? ") for q in raw["questions"]) if q.strip()][:2]
             if not items:
                 raise BadText("there was no question")
             check_text(" ".join(items))
@@ -164,7 +164,9 @@ class ModelWriter:
             f"Idea: {idea}\nAnswers:\n{said}\n\nPlan exactly four pictures that tell this as a small story with a beginning, "
             "a middle and an end.\n"
             "title: at most 6 words.\n"
-            "subject: the main character or thing with its colours, at most 12 words. It is added to every picture.\n"
+            "subject: who or what the story follows, with its colours, at most 12 words, for example 'a small brown dog with a "
+            "green scarf'. It is a person, an animal or a thing, never an action and never only a part of a body. It is added to "
+            "every picture.\n"
             "look: the drawing style and light, at most 8 words, the same for all four.\n"
             "shots: for each picture\n"
             "  scene: what happens, where, and how near the camera is, at most 20 words. Do not repeat the subject's looks. "

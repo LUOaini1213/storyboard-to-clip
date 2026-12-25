@@ -1,6 +1,7 @@
 """Put the recorded runs, the pictures and the film into site/replay/ for the static page.
 
     python tools/build_site.py         after tools/run_ideas.py report and a look at every picture
+    python tools/build_site.py --text  only writes the measured numbers again, no pictures and no film
 
 data/picture_review.json holds the result of that look. A picture marked "publish": false is left out,
 and so is every clip that would show it.
@@ -45,6 +46,10 @@ def happened(events):
 def main():
     import sqlite3
 
+    if "--text" in sys.argv:
+        index = json.loads((OUT / "index.json").read_text(encoding="utf8"))
+        (OUT / "index.json").write_text(json.dumps({**index, "about": about_lines()}, ensure_ascii=False, indent=1), encoding="utf8", newline="\n")
+        return
     db = sqlite3.connect(WORK / "app" / "app.db")
     log = json.loads((WORK / "run_log.json").read_text())
     review = json.loads((ROOT / "data" / "picture_review.json").read_text(encoding="utf8"))["pictures"]

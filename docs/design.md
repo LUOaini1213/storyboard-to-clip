@@ -41,10 +41,10 @@ against a pretend service in the tests.
 1. The hold and the state "sending" are saved before the request leaves.
 2. A failed submit is sorted by one question: could the other side have accepted it?
    * No (connection refused, HTTP 429, refused text): try again, or stop, freely.
-   * Maybe (time limit passed, HTTP 5xx, broken reply): keep the hold and send again **with the same key**.
+   * Maybe (time limit passed, HTTP 5xx, broken reply, or any error that nobody planned for): keep the hold and send again **with the same key**.
 3. The key changes only after the service has said that the last try is over and cost nothing.
 4. Waits grow: 2 s, 4 s, 8 s ... at most 60 s, each multiplied by a random 0.5 to 1.0, so that many jobs
-   do not come back at the same moment. A `Retry-After` from the service is always respected, and it holds back
+   do not come back at the same moment. A `Retry-After` from the service (seconds or a date) is always respected, and it holds back
    the whole queue, not one job.
 5. After 6 failed tries the queue stops trying and asks the person.
 6. A query or a fetch without an answer costs nothing. It is repeated and never leads to a new order.
@@ -158,3 +158,18 @@ for a public service.
 * The first try of the kill trial hung, because its script asked a frozen server for a new storyboard. The script was fixed, not the server.
 * The look at the pictures showed letters that resemble signatures on 8 pictures. They cannot be read as a name, so the pictures are published and the
   number is in the README.
+* 2026-12-25, after a second review:
+  * Rule 2 was not fully built. A reply that could not be read, or a date in `Retry-After`, raised an error that the queue did not expect. The picture
+    then stayed in "sending" until the next restart, and two of them stopped the whole queue. No money was at risk, because the hold stayed.
+    Now a reply that cannot be read counts as silence, a date is read as a date, and any unexpected error while sending counts as silence too.
+    Four tests failed before the fix and pass now, and three breaks were added to the mutation check. The ten ideas met no such reply, so that run was not repeated.
+  * The comparison had left out the strongest simple loop: one that builds its key from the project and the picture number. It is now the fourth caller.
+    It does as well as the queue on all three counts, with and without kills, and the README says so.
+  * The fault trial now gives all four callers 1 second for an answer, and the silent faults last 1.8 seconds (before: 0.5 and 0.9). On a busy computer an honest answer
+    sometimes took longer than 0.5 seconds, and then the plain loop paid twice more often than the faults alone explain. One second makes that rarer, not impossible.
+    The tests got a longer limit for the same reason, and the test with all faults at once may try more often, because it asks about the money and not about giving up.
+  * The writer is now told to name the colours of the clothes when the story follows a person. The ten recorded runs were made with the older
+    wording and are published as they are.
+  * The price is still read only when the server starts. A later raise by the service can pass the cap by the difference. This is now in the README.
+  * Smaller corrections: the middle value of an even number of times was the upper of the two middle ones (drawing 5.94 s, now 5.92 s; language model
+    42.6 s, now 33.2 s). One more picture is marked as missing its main thing (16 of 40). The time slider on the page can now reach the end of a run.

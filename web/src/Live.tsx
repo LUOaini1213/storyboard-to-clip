@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useReducer, useRef, useState, type FormEvent } from "react";
-import { Board } from "./Board.tsx";
+import { Board, Licences } from "./Board.tsx";
 import { apply, cents, empty, type Event, type Job, type Project, type Shot } from "./model.ts";
 
 const MOVES = ["zoom in", "zoom out", "pan left", "pan right"];
@@ -75,6 +75,7 @@ export function Live() {
             frameActions={(s, j) => <FrameActions pid={pid} p={p} shot={s} job={j} run={run} />} />
         )}
         {pid && <p><a href="#">Start with a new idea</a></p>}
+        <Licences />
       </main>
     </>
   );
@@ -108,7 +109,7 @@ function NewIdea({ health, run }: { health: Health | null; run: Run }) {
   );
 }
 
-/** The question about money gets the focus, not the button that spends it. */
+/** When a new step begins, its first line gets the focus, so that the next Tab goes on from there. It is never the button that spends. */
 const focusOnce = (e: HTMLElement | null) => e?.focus();
 
 function Actions({ pid, p, highest, run }: { pid: string; p: Project; highest: number; run: Run }) {
@@ -143,7 +144,7 @@ function Actions({ pid, p, highest, run }: { pid: string; p: Project; highest: n
           await call(`api/projects/${pid}/draw`, {}, `draw-${pid}`);
         }).finally(() => setAsked(false));
       }}>
-        <p>Change anything you like. The pictures are only ordered when you press the button.</p>
+        <p tabIndex={-1} ref={focusOnce}>Check the storyboard. Change anything you like. The pictures are only ordered when you press the button.</p>
         {p.shots.map((s) => (
           <fieldset key={s.n}>
             <legend>Picture {s.n}</legend>

@@ -1,6 +1,6 @@
-"""Give the same orders and the same faults to two plain loops and to the queue.
+"""Give the same orders and the same faults to three plain loops and to the queue.
 
-    python tools/fault_trial.py            all six parts, two at a time (about three minutes)
+    python tools/fault_trial.py            all eight parts, two at a time (about four minutes)
     python tools/fault_trial.py --fresh    forget finished parts and start again
 
 Finished parts are kept in work/fault_trial/, so a stopped trial carries on. The pictures are plain
@@ -19,17 +19,19 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from tools.audit import audit_queue, charges_per_picture  # noqa: E402
-from tools.stack import Stack  # noqa: E402
+from tools.plain_loops import ANSWER_LIMIT_S  # noqa: E402
+from tools.stack import QUICK, Stack  # noqa: E402
 
 WORK = ROOT / "work" / "fault_trial"
 PROJECTS, CAP = 15, 16  # a cap of 16 is exactly enough for four pictures of 4 cents
 KILL_AT = (15, 30, 45)  # killed the moment the bill shows this many finished pictures
 PLAN = {"label": "trial", "rules": [
     {"on": "submit", "kind": "rate_limit", "rate": 0.15, "seed": 1, "retry_after_s": 0.2},
-    {"on": "submit", "kind": "lost_reply", "rate": 0.12, "seed": 2, "delay_s": 0.9},
-    {"on": "submit", "kind": "lost_request", "rate": 0.05, "seed": 3, "delay_s": 0.9},
+    {"on": "submit", "kind": "lost_reply", "rate": 0.12, "seed": 2, "delay_s": 1.8},
+    {"on": "submit", "kind": "lost_request", "rate": 0.05, "seed": 3, "delay_s": 1.8},
     {"on": "draw", "kind": "draw_fails", "rate": 0.08, "seed": 4}]}
-CALLERS = {"plain_loop": "Plain loop", "loop_with_key": "Loop with a request key", "queue": "This queue"}
+CALLERS = {"plain_loop": "Plain loop", "random_key": "Loop with a random key", "fixed_key": "Loop with a fixed key", "queue": "This queue"}
+FLAGS = {"random_key": ["--random-key"], "fixed_key": ["--fixed-key"]}
 
 
 def kill_points(s, kills, alive, restart):
@@ -41,13 +43,13 @@ def kill_points(s, kills, alive, restart):
             restart()
 
 
-def loop_part(s, folder, with_key, kills):
+def loop_part(s, folder, flags, kills):
     orders = [{"id": i, "cap": CAP, "prompts": [f"trial {i} picture {n}" for n in range(4)]} for i in range(PROJECTS)]
     (folder / "orders.json").write_text(json.dumps(orders))
     out = folder / "files"
     out.mkdir()
     s.start_service()
-    start = lambda: s._run("tools.plain_loops", str(folder / "orders.json"), str(s.pictures.base_url), str(out), *(["--key"] if with_key else []))
+    start = lambda: s._run("tools.plain_loops", str(folder / "orders.json"), str(s.pictures.base_url), str(out), *flags)
     process = [start()]
 
     def restart():
@@ -58,7 +60,7 @@ def loop_part(s, folder, with_key, kills):
 
     try:
         kill_points(s, kills, lambda: process[0].poll() is None, restart)
-        process[0].wait(170)
+        process[0].wait(400)
     finally:
         process[0].kill()
     if not (out / "finished").exists():
@@ -86,7 +88,7 @@ def queue_part(s, folder, kills):
         s.start_server()
 
     kill_points(s, kills, lambda: True, restart)
-    s.until(done, 170, "all projects done")
+    s.until(done, 400, "all projects done")
     return audit_queue(s)
 
 
@@ -98,9 +100,9 @@ def part(name):
     folder = WORK / name
     shutil.rmtree(folder, ignore_errors=True)
     start = time.time()
-    with Stack(folder, plan=PLAN, stand_in_s=0.03) as s:
+    with Stack(folder, plan=PLAN, stand_in_s=0.03, settings={**QUICK, "REPLY_TIMEOUT_S": str(ANSWER_LIMIT_S)}) as s:
         kills = KILL_AT if killed else ()
-        r = queue_part(s, folder, kills) if caller == "queue" else loop_part(s, folder, caller == "loop_with_key", kills)
+        r = queue_part(s, folder, kills) if caller == "queue" else loop_part(s, folder, FLAGS.get(caller, []), kills)
         r.update(caller=CALLERS[caller], kills=s.kills, seconds=round(time.time() - start, 1))
     result.write_text(json.dumps(r))
     shutil.rmtree(folder, ignore_errors=True)
@@ -115,8 +117,8 @@ def main():
     with ThreadPoolExecutor(2) as pool:
         list(pool.map(part, names))
     rows = [json.loads((WORK / f"{n}.json").read_text()) for n in names]
-    out = {"what": "The same 60 orders and the same fault rules for three callers. Counted on the bill of the picture service. Money is simulated.",
-           "projects": PROJECTS, "cap_cents": CAP, "price_cents": 4, "fault_plan": PLAN["rules"], "killed_when_the_bill_showed": KILL_AT, "rows": rows}
+    out = {"what": "The same 60 orders and the same fault rules for four callers. Counted on the bill of the picture service. Money is simulated.",
+           "projects": PROJECTS, "cap_cents": CAP, "price_cents": 4, "answer_limit_s": ANSWER_LIMIT_S, "fault_plan": PLAN["rules"], "killed_when_the_bill_showed": KILL_AT, "rows": rows}
     (ROOT / "results" / "fault_trial.json").write_text(json.dumps(out, indent=1), encoding="utf8", newline="\n")
 
 

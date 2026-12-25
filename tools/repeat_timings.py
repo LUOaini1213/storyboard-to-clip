@@ -8,6 +8,7 @@ of the processor beside every number. The first run compiles the model if the ca
 from __future__ import annotations
 
 import json
+import statistics
 import subprocess
 import sys
 import time
@@ -30,8 +31,8 @@ def main():
         print(runs[-1], flush=True)
     draws = sorted(d for r in runs for d in r["draw_s"])
     quiet = all(r["cpu_load_percent_before"] < 25 for r in runs)
-    out = {"what": "One picture of 640 x 384 pixels in 4 steps on the built-in graphics chip", "median_draw_s": draws[len(draws) // 2],
-           "least_draw_s": draws[0], "most_draw_s": draws[-1], "median_load_s": sorted(r["load_s"] for r in runs)[1],
+    out = {"what": "One picture of 640 x 384 pixels in 4 steps on the built-in graphics chip", "median_draw_s": statistics.median(draws),
+           "least_draw_s": draws[0], "most_draw_s": draws[-1], "median_load_s": statistics.median(r["load_s"] for r in runs),
            "most_process_mb": max(r["peak_process_mb"] for r in runs),
            "status": "quiet computer" if quiet else "provisional: other programs were running", "at": time.strftime("%Y-%m-%d %H:%M"), "runs": runs}
     (ROOT / "results" / "timings.json").write_text(json.dumps(out, indent=1), encoding="utf8", newline="\n")

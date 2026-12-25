@@ -1,5 +1,5 @@
 {
- "looked_at_by": "Claude (AI assistant), one pass over all pictures at full size or half size, 2026-12-25. Not yet checked by the author.",
+ "looked_at_by": "Claude (AI assistant), one pass over all pictures at full size or half size, 2026-12-25. A second look on the same day added night-library/2. Not yet checked by the author.",
  "rule": "publish is false for a picture that is offensive, shows a real person or brand, or carries a readable name. 'off' means: the main person, animal or thing in the description is missing or cannot be recognised. 'mark' means the picture model drew letters that were not asked for.",
  "pictures": {
   "balcony-robot/1": {
@@ -46,7 +46,8 @@
    "publish": true
   },
   "night-library/2": {
-   "publish": true
+   "publish": true,
+   "off": "an orange lump with a glowing spot; it cannot be recognised as a cat"
   },
   "night-library/3": {
    "publish": true

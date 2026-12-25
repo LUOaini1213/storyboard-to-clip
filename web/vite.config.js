@@ -15,12 +15,24 @@ const sourceStamp = {
   },
 };
 
+// The build drops the licence texts of the libraries, and those licences ask for the text in every copy.
+const licenceTexts = {
+  name: "licence-texts",
+  writeBundle() {
+    const texts = ["react", "react-dom", "scheduler"].map((name) => {
+      const { version } = JSON.parse(readFileSync(`node_modules/${name}/package.json`, "utf8"));
+      return `${name} ${version}\n\n${readFileSync(`node_modules/${name}/LICENSE`, "utf8").replaceAll("\r\n", "\n").trim()}\n`;
+    });
+    writeFileSync("../site/assets/THIRD_PARTY_LICENSES.txt", "app.js contains these libraries.\n\n" + texts.join("\n----------\n\n"));
+  },
+};
+
 // The page is built into site/, next to the recorded runs in site/replay/. Relative links let it
 // work in any folder of a web host.
 export default defineConfig({
-  plugins: [react(), sourceStamp],
+  plugins: [react(), sourceStamp, licenceTexts],
   base: "./",
-  build: { outDir: "../site", emptyOutDir: false, rollupOptions: { output: {
+  build: { outDir: "../site", emptyOutDir: false, modulePreload: { polyfill: false }, rollupOptions: { output: {
     entryFileNames: "assets/app.js", assetFileNames: "assets/app.[ext]", chunkFileNames: "assets/[name].js" } } },
   server: { proxy: { "/api": "http://127.0.0.1:8100", "/files": "http://127.0.0.1:8100" } },
 });

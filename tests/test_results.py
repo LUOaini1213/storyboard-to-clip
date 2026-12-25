@@ -29,6 +29,9 @@ def test_pass_marks():
     assert kill["kills"] >= 20 and kill["paid_more_than_once"] == kill["missing"] == kill["projects_above_cap"] == 0 and kill["ledger_equals_bill"]
     queue = [r for r in trial["rows"] if r["caller"] == "This queue"]
     assert len(queue) == 2 and all(r["paid_more_than_once"] == r["missing"] == r["projects_above_cap"] == 0 for r in queue)
+    fixed = [r for r in trial["rows"] if r["caller"] == "Loop with a fixed key"]
+    as_good = all(r["paid_more_than_once"] == r["missing"] == r["projects_above_cap"] == 0 for r in fixed)
+    assert len(fixed) == 2 and as_good == ("did as well as the queue" in (ROOT / "README.md").read_text(encoding="utf8")), "a simple loop that does as well must be named"
     assert breaks["breaks"] >= 10 and breaks["caught"] == breaks["breaks"]
 
 
@@ -77,6 +80,13 @@ def test_the_built_page_comes_from_this_source():
     names = sorted(["index.html", "package-lock.json", *[f"src/{f.name}" for f in (web / "src").iterdir() if ".test." not in f.name]])
     digest = hashlib.sha256("".join(n + "\n" + (web / n).read_text(encoding="utf8") for n in names).encode()).hexdigest()
     assert (ROOT / "site" / "assets" / "source.txt").read_text().strip() == digest, "run: npm run build in web/"
+
+
+def test_the_page_carries_the_licence_texts():
+    packages = json.loads((ROOT / "web" / "package-lock.json").read_text(encoding="utf8"))["packages"]
+    shipped = {n.removeprefix("node_modules/"): p["version"] for n, p in packages.items() if n and not p.get("dev")}
+    texts = (ROOT / "site" / "assets" / "THIRD_PARTY_LICENSES.txt").read_text(encoding="utf8")
+    assert shipped and all(f"{name} {version}\n\nMIT License" in texts for name, version in shipped.items()), "run: npm run build in web/"
 
 
 def test_the_page_is_small():

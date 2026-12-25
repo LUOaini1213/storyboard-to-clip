@@ -7,10 +7,12 @@
  },
  "about": [
   "10 of 10 fixed ideas ended with a clip. That is 40 pictures from a local image model on a laptop's built-in graphics chip.",
-  "18 faults struck on purpose: 5 rate limits, 10 silent replies, 3 failed drawings. The server was also killed 2 times while a picture was being drawn.",
-  "No picture was paid for twice, and no project passed its spending cap. The money is simulated: 4 cents for each picture.",
+  "16 of 40 pictures miss the main thing they should show, and 8 carry letters that the model made up. This project is about the queue, not about beautiful pictures.",
+  "18 faults struck on purpose: 5 rate limits, 7 orders without an answer, 3 status checks without an answer, 3 failed drawings. 2 of the silent orders hit only an extra copy that the test itself had sent. The server was also killed 2 times while a picture was being drawn.",
+  "No picture was paid for twice, and no project passed its spending cap. The money is simulated: 4 cents for each picture, 16 for each idea, with a cap of 20.",
   "In a separate trial the server was killed 23 times. 0 of 40 pictures were lost, 0 were paid for twice.",
-  "One picture took 5.94 seconds to draw (middle value) while other programs kept the laptop busy."
+  "In another trial a plain loop did as well as this queue, also when it was killed. It sent a fixed number with each order, so the service recognised every repeat. The queue adds live progress, a cap that counts money on hold, and a question to a person when something is unclear.",
+  "One picture took 5.92 seconds to draw (middle value) while other programs kept the laptop busy."
  ],
  "runs": [
   {

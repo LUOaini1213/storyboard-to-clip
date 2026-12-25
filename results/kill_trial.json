@@ -24,7 +24,7 @@
    "faults": {},
    "part": "at_named_points",
    "kills": 9,
-   "seconds": 86.4
+   "seconds": 72.4
   },
   {
    "pictures": 32,
@@ -39,7 +39,7 @@
    },
    "part": "at_random_moments",
    "kills": 14,
-   "seconds": 127.6
+   "seconds": 107.1
   }
  ]
 }

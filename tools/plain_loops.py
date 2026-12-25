@@ -1,10 +1,13 @@
 """The simple way to do it: one loop that orders picture after picture. Used as the comparison.
 
-    python tools/plain_loops.py ORDERS.json URL FOLDER [--key]
+    python tools/plain_loops.py ORDERS.json URL FOLDER [--random-key | --fixed-key]
 
 It waits when the service is busy, tries again after a time limit, keeps its own count of the money,
-and after a restart it skips every picture whose file is already there. With --key it also sends a random
-request key per picture, which it keeps in memory. That is how such scripts are usually written.
+and after a restart it skips every picture whose file is already there.
+
+    --random-key   sends a random request key per picture. It lives in memory, so a restart makes a new one.
+    --fixed-key    builds the key from the project, the picture and the number of failed drawings. Nothing
+                   has to be saved: after a restart the loop comes to the same keys again.
 """
 import json
 import random
@@ -16,12 +19,19 @@ from pathlib import Path
 import httpx
 
 PRICE = 4
+ANSWER_LIMIT_S = 1.0  # the queue gets the same limit, see fault_trial.py
 
 
 def main():
     orders, url, folder = json.loads(Path(sys.argv[1]).read_text()), sys.argv[2], Path(sys.argv[3])
-    with_key, rng = "--key" in sys.argv, random.Random(3)
-    http = httpx.Client(base_url=url, trust_env=False, timeout=httpx.Timeout(0.5, connect=2))
+    rng = random.Random(3)
+    http = httpx.Client(base_url=url, trust_env=False, timeout=httpx.Timeout(ANSWER_LIMIT_S, connect=2))
+
+    def key_header(project, n, failed):
+        if "--random-key" in sys.argv:
+            return {"X-Request-Key": uuid.uuid4().hex}
+        return {"X-Request-Key": f"{project}-{n}-{failed}"} if "--fixed-key" in sys.argv else {}
+
     for project in orders:
         spent = 0
         for n, prompt in enumerate(project["prompts"]):
@@ -31,7 +41,8 @@ def main():
                 continue
             if spent + PRICE > project["cap"]:
                 break
-            headers, tries = {"X-Request-Key": uuid.uuid4().hex} if with_key else {}, 0
+            failed = tries = 0
+            headers = key_header(project["id"], n, failed)
             body = {"prompt": prompt, "width": 640, "height": 384, "steps": 4, "seed": 1}
             while tries < 6:
                 try:
@@ -45,8 +56,8 @@ def main():
                         time.sleep(0.05)
                         status = http.get(f"/v1/pictures/{status['id']}").json()
                     if status["state"] == "failed":
-                        headers = {"X-Request-Key": uuid.uuid4().hex} if with_key else {}
-                        tries += 1
+                        failed, tries = failed + 1, tries + 1
+                        headers = key_header(project["id"], n, failed)
                         continue
                     part = out.with_suffix(".part")
                     part.write_bytes(http.get(f"/v1/pictures/{status['id']}/file").content)

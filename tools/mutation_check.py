@@ -1,6 +1,6 @@
 """Break the code on purpose, one place at a time, and check that a test turns red each time.
 
-    python tools/mutation_check.py            carries on where it stopped (about four minutes)
+    python tools/mutation_check.py            carries on where it stopped (about eight minutes)
     python tools/mutation_check.py --fresh    start again
 
 Every break is made in a temporary copy. The working files are never touched.
@@ -31,6 +31,9 @@ BREAKS = [  # what is broken, file, old text, new text, the tests that must noti
     ("a new key after silence", "app/engine.py", '"sending", reason, maybe_sent=1)', '"sending", reason, maybe_sent=1, key_no=job["key_no"] + 1)', F + "test_lost_reply_is_sent_again_with_the_same_key"),
     ("the service forgets request keys", "picture_service/store.py", "        if not self.use_keys:\n", "        if True:\n", F + "test_lost_reply_is_sent_again_with_the_same_key"),
     ("silence is taken for 'never sent'", "app/providers/http_service.py", "raise Unsure(type(e).__name__) from e", "raise NotSent(type(e).__name__) from e", F + "test_gives_up_and_asks_when_it_cannot_know"),
+    ("an unexpected error leaves the picture in 'sending'", "app/engine.py", "except Exception as e:  # Unsure,", "except Unsure as e:  # Unsure,", F + "test_an_unexpected_error_while_sending_is_taken_for_silence"),
+    ("a reply that cannot be read is taken for a refusal", "app/providers/http_service.py", 'raise Unsure("the reply could not be read")', 'raise Refused("the reply could not be read")', F + "test_a_broken_reply_is_sent_again_with_the_same_key"),
+    ("a date in Retry-After is ignored", "app/providers/base.py", "timestamp() - time.time()", "timestamp() * 0", F + "test_a_rate_limit_may_name_a_date"),
     ("Retry-After is ignored", "app/engine.py", "max(e.retry_after_s, self._wait_s(self.busy_in_a_row))", "self._wait_s(self.busy_in_a_row)", F + "test_rate_limit_waits_and_costs_nothing"),
     ("a rate limit holds back one job only", "app/engine.py", "self.no_sends_before = self.clock() + wait", "pass", F + "test_rate_limit_holds_back_the_whole_queue"),
     ("the waits do not grow", "app/engine.py", "s.backoff_first_s * 2 ** max(0, tries - 1)", "s.backoff_first_s", F + "test_waits_grow_and_have_a_limit"),

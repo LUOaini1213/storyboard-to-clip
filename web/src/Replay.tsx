@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Board } from "./Board.tsx";
+import { Board, Licences } from "./Board.tsx";
 import { applyAll, lastAt, playTimes, type Event } from "./model.ts";
 
 type Run = { id: string; idea: string; state: string; events: string; happened: string };
@@ -34,7 +34,9 @@ function usePlayer(events: Event[] | null) {
     const p = applyAll((events ?? []).slice(0, i + 1));
     return { ...p, now: p.now + (i >= 0 ? t - times[i] : 0) };
   }, [events, times, t]);
-  return { project, t, setT, end, playing, setPlaying, speed, setSpeed };
+  // The browser may round the position of the slider a little. The last moment has to be reachable all the same.
+  const seek = (to: number) => setT(to > end - 0.1 ? end : to);
+  return { project, t, setT, seek, end, playing, setPlaying, speed, setSpeed };
 }
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
@@ -82,7 +84,8 @@ export function Replay() {
           <section aria-labelledby="replay-title">
             <h2 id="replay-title" className="section-title">Watch a recorded run</h2>
             <p>Faults were switched on for these runs on purpose. This page only plays back what was saved. It draws nothing and buys nothing.
-              The answers to the questions were written in advance, so they do not always fit.</p>
+              The answers to the questions were written before the questions were known, so many do not fit. Titles, captions and
+              descriptions are the unedited words of a small language model.</p>
             <div className="player">
               <label htmlFor="run">Idea</label>
               <select id="run" value={runId} onChange={(e) => setRunId(e.target.value)}>
@@ -94,9 +97,9 @@ export function Replay() {
                   {player.playing ? "Pause" : atEnd ? "Play again" : "Play"}
                 </button>
                 <label className="sr" htmlFor="time">Position in the run</label>
-                <input id="time" type="range" min={0} max={Math.max(1, player.end)} step={0.5} value={player.t}
+                <input id="time" type="range" min={0} max={Math.max(1, player.end)} step="any" value={player.t}
                   aria-valuetext={`${clock(player.t)} of ${clock(player.end)}`}
-                  onChange={(e) => { player.setPlaying(false); player.setT(Number(e.target.value)); }} />
+                  onChange={(e) => { player.setPlaying(false); player.seek(Number(e.target.value)); }} />
                 <span className="time">{clock(player.t)} / {clock(player.end)}</span>
                 <fieldset className="speeds">
                   <legend className="sr">Speed</legend>
@@ -117,6 +120,7 @@ export function Replay() {
             <ul>{index.about.map((a) => <li key={a}>{a}</li>)}</ul>
           </section>
         )}
+        <Licences />
       </main>
     </>
   );

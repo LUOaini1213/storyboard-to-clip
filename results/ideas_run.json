@@ -21,6 +21,7 @@
   "lost_request": 2,
   "draw_fails": 3
  },
+ "silent_orders_the_queue_met": 5,
  "requests_received_twice_or_more": 6,
  "most_charges_for_one_picture": 1,
  "simulated_cents_on_the_bill": 160,
@@ -33,7 +34,7 @@
   "device": "Intel Iris Xe (built-in graphics)"
  },
  "draw_s": {
-  "median": 5.94,
+  "median": 5.92,
   "least": 4.0,
   "most": 41.26,
   "sum_minutes": 4.5
@@ -48,7 +49,7 @@
   "calls": 20,
   "by_model": 20,
   "asked_again": 0,
-  "median_s": 42.6,
+  "median_s": 33.2,
   "minutes_in_all": 12.3,
   "device": "processor only"
  },

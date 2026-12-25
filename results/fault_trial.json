@@ -1,8 +1,9 @@
 {
- "what": "The same 60 orders and the same fault rules for three callers. Counted on the bill of the picture service. Money is simulated.",
+ "what": "The same 60 orders and the same fault rules for four callers. Counted on the bill of the picture service. Money is simulated.",
  "projects": 15,
  "cap_cents": 16,
  "price_cents": 4,
+ "answer_limit_s": 1.0,
  "fault_plan": [
   {
    "on": "submit",
@@ -16,14 +17,14 @@
    "kind": "lost_reply",
    "rate": 0.12,
    "seed": 2,
-   "delay_s": 0.9
+   "delay_s": 1.8
   },
   {
    "on": "submit",
    "kind": "lost_request",
    "rate": 0.05,
    "seed": 3,
-   "delay_s": 0.9
+   "delay_s": 1.8
   },
   {
    "on": "draw",
@@ -40,19 +41,19 @@
  "rows": [
   {
    "pictures": 60,
-   "charges": 69,
-   "paid_more_than_once": 8,
+   "charges": 70,
+   "paid_more_than_once": 9,
    "missing": 0,
-   "projects_above_cap": 6,
+   "projects_above_cap": 7,
    "faults": {
     "lost_request": 4,
     "lost_reply": 9,
     "draw_fails": 2,
-    "rate_limit": 10
+    "rate_limit": 11
    },
    "caller": "Plain loop",
    "kills": 0,
-   "seconds": 30.9
+   "seconds": 59.5
   },
   {
    "pictures": 60,
@@ -66,9 +67,25 @@
     "draw_fails": 2,
     "rate_limit": 10
    },
-   "caller": "Loop with a request key",
+   "caller": "Loop with a random key",
    "kills": 0,
-   "seconds": 30.1
+   "seconds": 63.4
+  },
+  {
+   "pictures": 60,
+   "charges": 60,
+   "paid_more_than_once": 0,
+   "missing": 0,
+   "projects_above_cap": 0,
+   "faults": {
+    "lost_request": 4,
+    "lost_reply": 9,
+    "draw_fails": 2,
+    "rate_limit": 11
+   },
+   "caller": "Loop with a fixed key",
+   "kills": 0,
+   "seconds": 63.0
   },
   {
    "pictures": 60,
@@ -85,23 +102,23 @@
    },
    "caller": "This queue",
    "kills": 0,
-   "seconds": 48.5
+   "seconds": 184.5
   },
   {
    "pictures": 60,
-   "charges": 71,
+   "charges": 73,
    "paid_more_than_once": 10,
    "missing": 0,
-   "projects_above_cap": 7,
+   "projects_above_cap": 8,
    "faults": {
-    "lost_request": 4,
+    "lost_request": 5,
     "lost_reply": 9,
     "draw_fails": 2,
-    "rate_limit": 11
+    "rate_limit": 12
    },
    "caller": "Plain loop",
    "kills": 3,
-   "seconds": 46.3
+   "seconds": 73.4
   },
   {
    "pictures": 60,
@@ -115,9 +132,25 @@
     "draw_fails": 2,
     "rate_limit": 11
    },
-   "caller": "Loop with a request key",
+   "caller": "Loop with a random key",
    "kills": 3,
-   "seconds": 45.2
+   "seconds": 63.2
+  },
+  {
+   "pictures": 60,
+   "charges": 60,
+   "paid_more_than_once": 0,
+   "missing": 0,
+   "projects_above_cap": 0,
+   "faults": {
+    "lost_request": 4,
+    "lost_reply": 9,
+    "draw_fails": 2,
+    "rate_limit": 11
+   },
+   "caller": "Loop with a fixed key",
+   "kills": 3,
+   "seconds": 57.2
   },
   {
    "pictures": 60,
@@ -134,7 +167,7 @@
    },
    "caller": "This queue",
    "kills": 3,
-   "seconds": 77.9
+   "seconds": 79.6
   }
  ]
 }

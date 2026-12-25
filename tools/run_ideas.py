@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import statistics
 import subprocess
 import sys
 import time
@@ -118,22 +119,25 @@ def report(s, log):
     for f in bill["faults"]:
         faults[f["kind"]] = faults.get(f["kind"], 0) + 1
     submits = [x for x in bill["submits"]]
+    met = len(s.rows("SELECT 1 FROM events WHERE type='job' AND json_extract(data,'$.state')='queued' AND json_extract(data,'$.reason') LIKE 'no answer%'"))
     drawing_minutes = round(sum(x["minutes"] for x in log["sessions"] if x["part"] == "draw"), 1)
     result = {
         "what": "Ten fixed ideas, four pictures each, local image model, practice faults on. Money is simulated.",
         "ideas_finished": len(done), "ideas": len(ideas), "pictures": len(draws), "server_kills": len(log["kills"]),
         "kills": [{"finished_before": k["finished_before"], "progress_of_picture_being_drawn": k["being_drawn"]["progress"]} for k in log["kills"]],
         "faults_that_struck": faults,
+        # The service also stays silent on the extra copies that this test sends. The queue never waits for those answers.
+        "silent_orders_the_queue_met": met,
         "requests_received_twice_or_more": len(submits) - sum(x["was_new"] for x in submits),
         "most_charges_for_one_picture": max(len(v) for v in charged.values()),
         "simulated_cents_on_the_bill": sum(theirs.values()), "ledger_equals_bill": ours == theirs,
         "projects_above_cap": sum(i["highest_charges_plus_holds"] > i["cap_cents"] for i in ideas),
         "picture": {"width": 640, "height": 384, "steps": 4, "device": "Intel Iris Xe (built-in graphics)"},
-        "draw_s": {"median": draws[len(draws) // 2], "least": draws[0], "most": draws[-1], "sum_minutes": round(sum(draws) / 60, 1)},
+        "draw_s": {"median": round(statistics.median(draws), 2), "least": draws[0], "most": draws[-1], "sum_minutes": round(sum(draws) / 60, 1)},
         "drawing_minutes_in_all": drawing_minutes, "under_3_hours": drawing_minutes < 180,
         "cpu_load_percent": log.get("cpu_load"), "timing": "provisional: other heavy programs were running",
         "writer": {"calls": len(writer), "by_model": sum(w["source"] != "template" for w in writer),
-                   "asked_again": sum(w["tries"] - 1 for w in writer), "median_s": sorted(w["seconds"] for w in writer)[len(writer) // 2],
+                   "asked_again": sum(w["tries"] - 1 for w in writer), "median_s": round(statistics.median(w["seconds"] for w in writer), 1),
                    "minutes_in_all": round(sum(w["seconds"] for w in writer) / 60, 1), "device": "processor only"},
         "per_idea": ideas}
     out = ROOT / "results" / "ideas_run.json"

@@ -80,6 +80,10 @@ export function Log({ p }: { p: Project }) {
   );
 }
 
+export const Licences = () => (
+  <p className="hint">This page contains React (MIT, Meta Platforms). <a href="assets/THIRD_PARTY_LICENSES.txt">Licence texts</a></p>
+);
+
 type Props = { p: Project; files: (name: string) => string; actions?: ReactNode; frameActions?: (shot: Shot, job?: Job) => ReactNode };
 
 export function Board({ p, files, actions, frameActions }: Props) {

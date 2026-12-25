@@ -1,7 +1,7 @@
 {
  "what": "The code was broken on purpose in one place at a time. 'caught' means a test turned red.",
- "breaks": 24,
- "caught": 24,
+ "breaks": 27,
+ "caught": 27,
  "same_tests_pass_without_a_break": true,
  "rows": [
   {
@@ -71,6 +71,27 @@
    "break": "silence is taken for 'never sent'",
    "file": "app/providers/http_service.py",
    "test": "test_gives_up_and_asks_when_it_cannot_know",
+   "caught": true,
+   "exit": 1
+  },
+  {
+   "break": "an unexpected error leaves the picture in 'sending'",
+   "file": "app/engine.py",
+   "test": "test_an_unexpected_error_while_sending_is_taken_for_silence",
+   "caught": true,
+   "exit": 1
+  },
+  {
+   "break": "a reply that cannot be read is taken for a refusal",
+   "file": "app/providers/http_service.py",
+   "test": "test_a_broken_reply_is_sent_again_with_the_same_key",
+   "caught": true,
+   "exit": 1
+  },
+  {
+   "break": "a date in Retry-After is ignored",
+   "file": "app/providers/base.py",
+   "test": "test_a_rate_limit_may_name_a_date",
    "caught": true,
    "exit": 1
   },

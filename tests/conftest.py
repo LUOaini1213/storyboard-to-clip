@@ -61,7 +61,9 @@ class Rig:
         self.folder = folder
         self.service = Service(folder, rules, keys, seconds, backend)
         defaults = dict(work_dir=folder / "app", picture_url=f"http://127.0.0.1:{self.service.port}", backoff_first_s=0.05,
-                        backoff_most_s=0.4, poll_s=0.01, reply_timeout_s=0.3, settle_s=0.1, max_in_flight=2, max_tries=6)
+                        backoff_most_s=0.4, poll_s=0.01, settle_s=0.1, max_in_flight=2, max_tries=6,
+                        # Long enough for an honest answer on a busy computer. The silent faults last 2 seconds.
+                        reply_timeout_s=1.0)
         self.settings = Settings(**{**defaults, **settings})
         self.provider = HttpPictureService(self.settings.picture_url, self.settings.reply_timeout_s)
         if twice_at:

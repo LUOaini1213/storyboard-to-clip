@@ -14,6 +14,9 @@ The service answers with a real HTTP 429, or really stays silent past the caller
 
     lost_reply     the request IS accepted, but the answer comes too late
     lost_request   the request is NOT accepted, and no answer comes in time
+    broken_reply   the request IS accepted, but the answer is a web page that cannot be read
+
+A rate limit can also carry "retry_after": any text, for example a date, which HTTP allows.
 """
 from __future__ import annotations
 

@@ -10,8 +10,28 @@ submit: could the other side have accepted the request, and so charge for it?
 """
 from __future__ import annotations
 
+import math
+import time
 from dataclasses import asdict, dataclass
+from datetime import timezone
+from email.utils import parsedate_to_datetime
 from typing import Protocol
+
+# What Python raises when a reply is not JSON, or is JSON of another shape than expected.
+UNREADABLE = (ValueError, KeyError, IndexError, TypeError, AttributeError)
+
+
+def seconds_to_wait(retry_after: str) -> float:
+    """Read a Retry-After header. HTTP allows seconds or a date. Anything else gives 0, and our own waits are used."""
+    try:
+        seconds = float(retry_after)
+    except ValueError:
+        try:
+            when = parsedate_to_datetime(retry_after)
+        except (TypeError, ValueError):
+            return 0.0
+        seconds = (when if when.tzinfo else when.replace(tzinfo=timezone.utc)).timestamp() - time.time()
+    return max(0.0, seconds) if math.isfinite(seconds) else 0.0
 
 
 @dataclass(frozen=True)

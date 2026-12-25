@@ -201,16 +201,18 @@ class Engine:
             with self.db.tx() as c:
                 self._try_again(c, job, "sending", "the picture service cannot be reached")
             return
-        except Unsure as e:
-            with self.db.tx() as c:
-                self._after_silence(c, job, self.clock(), f"no answer to the request ({e})")
-            return
         except Refused as e:
             with self.db.tx() as c:
                 ledger.release(c, job["project_id"], job["id"], key, self.clock(), "refused")
                 self._move(c, job, "sending", state="failed", reason=f"refused: {e}", finished_at=self.clock())
                 emit_money(c, job["project_id"], self.clock())
                 settle(c, job["project_id"], self.clock())
+            return
+        except Exception as e:  # Unsure, or an error nobody planned for. The request may be out there, so both are silence.
+            if not isinstance(e, Unsure):
+                log.exception("sending picture %s failed in an unexpected way", job["id"])
+            with self.db.tx() as c:
+                self._after_silence(c, job, self.clock(), f"no answer to the request ({e})")
             return
         self.busy_in_a_row = 0
         self.checkpoint("after_send")

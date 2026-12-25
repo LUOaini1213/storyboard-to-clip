@@ -1,5 +1,6 @@
 """Each fault is made by the running picture service: a real HTTP 429, or real silence."""
 import time
+from email.utils import formatdate
 
 import pytest
 from PIL import Image
@@ -9,8 +10,9 @@ from app.engine import Engine
 from app.providers.http_service import HttpPictureService
 from tests.conftest import Service
 
-LOST_REPLY = {"on": "submit", "kind": "lost_reply", "delay_s": 0.8}
-LOST_REQUEST = {"on": "submit", "kind": "lost_request", "delay_s": 0.8}
+LOST_REPLY = {"on": "submit", "kind": "lost_reply", "delay_s": 2}
+LOST_REQUEST = {"on": "submit", "kind": "lost_request", "delay_s": 2}
+BROKEN_REPLY = {"on": "submit", "kind": "broken_reply"}
 
 
 def faults(rig):
@@ -58,6 +60,42 @@ def test_lost_request_is_sent_again(make_rig):
     rig.check_books()
 
 
+@pytest.mark.parametrize("at", [[1], [1, 2]])
+def test_a_broken_reply_is_sent_again_with_the_same_key(make_rig, at):
+    """Two broken replies fill both places in flight. A second project shows that the queue still moves."""
+    rig = make_rig(rules=[{**BROKEN_REPLY, "at": at}])
+    pids = [rig.project(cap=16), rig.project(cap=16)]
+    rig.run_until(lambda: all(rig.state(p) in ("done", "needs_person") for p in pids))
+    assert [rig.state(p) for p in pids] == ["done", "done"] and faults(rig) == ["broken_reply"] * len(at)
+    assert len(rig.submits()) == 8 + len(at) and len(rig.bill()) == 8
+    rig.check_books()
+
+
+def test_an_unexpected_error_while_sending_is_taken_for_silence(make_rig):
+    rig = make_rig()
+    pid, real, keys = rig.project(cap=16), rig.provider.submit, []
+
+    def submit(request, key):
+        keys.append(key)
+        answer = real(request, key)
+        if len(keys) < 3:
+            raise RuntimeError("an error that nobody planned for")
+        return answer
+
+    rig.provider.submit = submit
+    assert rig.run_to(pid, "done", "needs_person") == "done"
+    assert len(keys) == 6 and len(set(keys)) == 4 and len(rig.bill()) == 4
+    rig.check_books()
+
+
+def test_a_rate_limit_may_name_a_date(make_rig):
+    rig = make_rig(rules=[{"on": "submit", "kind": "rate_limit", "at": [1], "retry_after": formatdate(time.time() + 3, usegmt=True)}])
+    pid, start = rig.project(), time.time()
+    assert rig.run_to(pid, "done", "needs_person") == "done"
+    assert time.time() - start > 1.5 and [j["tries"] for j in rig.jobs()] == [0, 0, 0, 0]
+    rig.check_books()
+
+
 def test_money_stays_on_hold_while_nobody_knows(make_rig):
     rig = make_rig(rules=[{**LOST_REPLY, "at": [1]}], backoff_first_s=5, backoff_most_s=5, seconds=5)
     pid = rig.project(cap=4)
@@ -75,7 +113,7 @@ def test_failed_drawing_gets_a_new_key_and_no_charge(make_rig):
 
 
 def test_silence_on_a_question_never_orders_again(make_rig):
-    rig = make_rig(rules=[{"on": "status", "kind": "no_answer", "at": [1, 2, 5], "delay_s": 0.6}])
+    rig = make_rig(rules=[{"on": "status", "kind": "no_answer", "at": [1, 2, 5], "delay_s": 2}])
     pid = rig.project()
     assert rig.run_to(pid, "done", "needs_person") == "done"
     assert faults(rig) == ["no_answer"] * 3
@@ -91,12 +129,14 @@ def test_the_same_request_twice_on_the_wire(make_rig):
 
 
 def test_all_faults_at_once(make_rig):
-    rig = make_rig(twice_at=[2, 6], rules=[
+    # Many tries: this test asks what happens to the money, not when the queue gives up.
+    rig = make_rig(max_tries=20, twice_at=[2, 6], rules=[
         {"on": "submit", "kind": "rate_limit", "rate": 0.25, "seed": 5, "retry_after_s": 0.05}, {**LOST_REPLY, "rate": 0.2, "seed": 6},
+        {**BROKEN_REPLY, "rate": 0.15, "seed": 8},
         {"on": "draw", "kind": "draw_fails", "rate": 0.2, "seed": 7}])
     pids = [rig.project(cap=16) for _ in range(4)]
-    rig.run_until(lambda: all(rig.state(p) == "done" for p in pids), 40)
-    assert len(rig.bill()) == 16 and set(faults(rig)) == {"rate_limit", "lost_reply", "draw_fails"}
+    rig.run_until(lambda: all(rig.state(p) == "done" for p in pids), 60)
+    assert len(rig.bill()) == 16 and set(faults(rig)) == {"rate_limit", "lost_reply", "broken_reply", "draw_fails"}
     rig.check_books()
 
 

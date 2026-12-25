@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import httpx
 
-from .base import Busy, NoAnswer, NotSent, PictureRequest, Refused, Status, Unsure
+from .base import UNREADABLE, Busy, NoAnswer, NotSent, PictureRequest, Refused, Status, Unsure, seconds_to_wait
 
 NEVER_LEFT = (httpx.ConnectError, httpx.ConnectTimeout, httpx.PoolTimeout)
 
@@ -20,11 +20,9 @@ class HttpPictureService:
 
     def about(self) -> dict:
         """Read the price and the abilities of the service. Raises NoAnswer if it is not running."""
-        info = self._get("/v1/about").json()
-        self.accepts_keys = info["accepts_keys"]
-        self.price_cents = info["price_cents"]
-        self.backend = info["backend"]
-        return info
+        reply = self._get("/v1/about")
+        self.accepts_keys, self.price_cents, self.backend = self._read(reply, lambda d: (d["accepts_keys"], d["price_cents"], d["backend"]))
+        return reply.json()
 
     def _get(self, path, **params):
         try:
@@ -35,6 +33,13 @@ class HttpPictureService:
             raise NoAnswer(f"HTTP {reply.status_code}")
         return reply
 
+    def _read(self, reply, pick):
+        """Take what is needed out of a reply. One that cannot be read counts as no answer."""
+        try:
+            return pick(reply.json())
+        except UNREADABLE as e:
+            raise NoAnswer("the reply could not be read") from e
+
     def submit(self, request: PictureRequest, key: str) -> str:
         try:
             reply = self.client.post("/v1/pictures", json=request.as_dict(), headers={"X-Request-Key": key})
@@ -43,19 +48,23 @@ class HttpPictureService:
         except httpx.HTTPError as e:
             raise Unsure(type(e).__name__) from e
         if reply.status_code == 429:
-            raise Busy(float(reply.headers.get("Retry-After", 0)))
+            raise Busy(seconds_to_wait(reply.headers.get("Retry-After", "")))
         if reply.status_code >= 500:
             raise Unsure(f"HTTP {reply.status_code}")
-        if reply.status_code >= 400:
-            raise Refused(str(reply.json().get("detail", f"HTTP {reply.status_code}")))
-        return reply.json()["id"]
+        try:
+            body = reply.json()
+            if reply.status_code < 400:
+                return body["id"]
+            reason = str(body.get("detail", f"HTTP {reply.status_code}"))
+        except UNREADABLE as e:  # for example an error page from a program in between
+            raise Unsure("the reply could not be read") from e
+        raise Refused(reason)
 
     def query(self, provider_id: str) -> Status:
         reply = self._get(f"/v1/pictures/{provider_id}")
         if reply.status_code == 404:
             return Status("unknown")
-        d = reply.json()
-        return Status(d["state"], d["progress"], d["cost_cents"], d["draw_s"], d["error"])
+        return self._read(reply, lambda d: Status(d["state"], d["progress"], d["cost_cents"], d["draw_s"], d["error"]))
 
     def fetch(self, provider_id: str) -> bytes:
         reply = self._get(f"/v1/pictures/{provider_id}/file")
@@ -64,8 +73,7 @@ class HttpPictureService:
         return reply.content
 
     def lookup(self, key: str) -> str | None:
-        found = self._get("/v1/pictures", key=key).json()["pictures"]
-        return found[0]["id"] if found else None
+        return self._read(self._get("/v1/pictures", key=key), lambda d: d["pictures"][0]["id"] if d["pictures"] else None)
 
     def free_memory(self) -> None:
         try:

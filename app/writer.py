@@ -173,7 +173,7 @@ class ModelWriter:
             f"Idea: {idea}\nAnswers:\n{said}\n\nPlan exactly four pictures that tell this as a small story with a beginning, "
             "a middle and an end.\n"
             "title: at most 6 words.\n"
-            "subject: who or what the story follows, with its colours, at most 12 words, for example 'a small brown dog with a "
+            "subject: who or what the story follows, with its colours (for a person: the colours of the clothes), at most 12 words, for example 'a small brown dog with a "
             "green scarf'. It is a person, an animal or a thing, never an action and never only a part of a body. It is added to "
             "every picture.\n"
             "look: the drawing style and light, at most 8 words, the same for all four.\n"

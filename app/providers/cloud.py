@@ -16,7 +16,7 @@ from pathlib import Path
 
 import httpx
 
-from .base import Busy, NoAnswer, NotSent, PictureRequest, Refused, Status, Unsure
+from .base import UNREADABLE, Busy, NoAnswer, NotSent, PictureRequest, Refused, Status, Unsure, seconds_to_wait
 from .http_service import NEVER_LEFT
 
 
@@ -44,7 +44,7 @@ class CloudPictures:
         except httpx.HTTPError as e:
             raise Unsure(type(e).__name__) from e
         if reply.status_code == 429:
-            raise Busy(float(reply.headers.get("Retry-After", 0)))
+            raise Busy(seconds_to_wait(reply.headers.get("Retry-After", "")))
         if reply.status_code >= 500:
             raise Unsure(f"HTTP {reply.status_code}")
         if reply.status_code >= 400:
@@ -52,7 +52,7 @@ class CloudPictures:
         try:
             item = reply.json()["data"][0]
             data = base64.b64decode(item["b64_json"]) if "b64_json" in item else self._download(item["url"])
-        except (KeyError, IndexError, ValueError, httpx.HTTPError) as e:
+        except (*UNREADABLE, httpx.HTTPError) as e:
             raise Unsure(f"the reply could not be read ({type(e).__name__})") from e
         part = self.spool / f"{key}.part"
         part.write_bytes(data)

@@ -17,7 +17,7 @@ from pathlib import Path
 
 import uvicorn
 from fastapi import FastAPI, Header, HTTPException
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from pydantic import BaseModel, Field
 
 from .backends import make
@@ -93,7 +93,7 @@ def create_app(store: Store, backend, faults: FaultPlan, idle_s: float = 0) -> F
         fault = faults.strike("submit", x_request_key or "")
         kind = fault["kind"] if fault else None
         if kind == "rate_limit":
-            return JSONResponse({"detail": "too many requests"}, 429, {"Retry-After": str(fault.get("retry_after_s", 2))})
+            return JSONResponse({"detail": "too many requests"}, 429, {"Retry-After": str(fault.get("retry_after", fault.get("retry_after_s", 2)))})
         if kind == "lost_request":
             await asyncio.sleep(fault["delay_s"])
             return JSONResponse({"detail": "gave up"}, 503)
@@ -101,6 +101,8 @@ def create_app(store: Store, backend, faults: FaultPlan, idle_s: float = 0) -> F
         artist.wake.set()
         if kind == "lost_reply":
             await asyncio.sleep(fault["delay_s"])
+        if kind == "broken_reply":
+            return HTMLResponse("<html><body>Something is wrong here</body></html>", 200)
         return {"id": picture_id}
 
     def shape(row):

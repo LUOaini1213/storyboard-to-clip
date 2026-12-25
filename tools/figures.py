@@ -42,7 +42,7 @@ def values():
         name = {"Plain loop": "plain", "Loop with a request key": "key", "This queue": "queue"}[r["caller"]] + ("_kill" if r["kills"] else "")
         v[f"{name}_double"], v[f"{name}_cap"], v[f"{name}_missing"], v[f"{name}_kills"] = (
             r["paid_more_than_once"], r["projects_above_cap"], r["missing"], r["kills"])
-    v["timing_text"] = (f"`python tools/repeat_timings.py` measures them again on a quiet computer. Its last run ({timing['status']}) gave "
+    v["timing_text"] = (f"`python tools/repeat_timings.py` measures them again on a quiet computer. The latest measurement ({timing['status']}) gave "
                         f"{timing['median_draw_s']} s for a picture and {timing['median_load_s']} s for loading the model.")
     lost = v["key_kill_double"]
     v["key_kill_text"] = (f"With {v['key_kill_kills']} kills it paid twice for {lost} picture{'s' if lost != 1 else ''}." if lost
@@ -64,7 +64,7 @@ def about_lines():
         f"{v['finished']} of {v['ideas']} fixed ideas ended with a clip. That is {v['pictures']} pictures from a local image model on a laptop's built-in graphics chip.",
         f"{v['faults']} faults struck on purpose: {v['rate_limits']} rate limits, {v['silent'] + v['silent_status']} silent replies, {v['failed_drawings']} failed drawings. "
         f"The server was also killed {v['kills_in_run']} times while a picture was being drawn.",
-        f"No picture was paid for twice, and no project passed its spending cap. The money is simulated: 4 cents for each picture.",
+        "No picture was paid for twice, and no project passed its spending cap. The money is simulated: 4 cents for each picture.",
         f"In a separate trial the server was killed {v['kill_kills']} times. {v['kill_missing']} of {v['kill_pictures']} pictures were lost, {v['kill_double']} were paid for twice.",
         f"One picture took {v['draw_median']} seconds to draw (middle value) while other programs kept the laptop busy.",
     ]

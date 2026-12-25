@@ -2,14 +2,11 @@
 
 The picture service keeps running in its own process, as a cloud service would.
 """
-import subprocess
-import sys
 import time
 
 import pytest
 
 from app import ledger
-from tools.stack import ROOT
 
 
 def audit(s, pid, pictures=4):

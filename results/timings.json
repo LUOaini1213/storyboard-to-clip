@@ -1,1 +1,31 @@
-{"median_draw_s": 6.17, "median_load_s": 23.0, "most_process_mb": 3371, "status": "provisional"}
+{
+ "what": "One picture of 640 x 384 pixels in 4 steps on the built-in graphics chip",
+ "median_draw_s": 6.17,
+ "least_draw_s": 5.47,
+ "most_draw_s": 7.1,
+ "median_load_s": 23.0,
+ "most_process_mb": 3371,
+ "status": "provisional: three pictures in one run on a busy computer",
+ "note": "Taken from results/first_pictures.json. The three separate runs of tools/repeat_timings.py could not be made on 2026-12-25, because too little memory was free.",
+ "at": "2026-12-25T12:32:14",
+ "runs": [
+  {
+   "setup": "model fixed to one size; compiled model in the cache",
+   "device": "GPU.0",
+   "width": 640,
+   "height": 384,
+   "steps": 4,
+   "load_s": 23.0,
+   "draw_s": [
+    5.47,
+    6.17,
+    7.1
+   ],
+   "peak_process_mb": 3371,
+   "free_memory_used_mb": 3260,
+   "cpu_load_percent_during": 98.7,
+   "threads": "2",
+   "at": "2026-12-25T12:32:14"
+  }
+ ]
+}

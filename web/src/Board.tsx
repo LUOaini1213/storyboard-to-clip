@@ -80,7 +80,7 @@ export function Log({ p }: { p: Project }) {
   );
 }
 
-type Props = { p: Project; files: (name: string) => string; actions?: ReactNode; frameActions?: (shot: Shot, job?: Job) => ReactNode; clipAutoPlay?: boolean };
+type Props = { p: Project; files: (name: string) => string; actions?: ReactNode; frameActions?: (shot: Shot, job?: Job) => ReactNode };
 
 export function Board({ p, files, actions, frameActions }: Props) {
   return (

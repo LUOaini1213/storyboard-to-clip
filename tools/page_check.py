@@ -129,6 +129,7 @@ def replay(browser, size, name):
     handler = functools.partial(Quiet, directory=str(ROOT / "site"))
     port = free_port()
     server = http.server.ThreadingHTTPServer(("127.0.0.1", port), handler)
+    server.handle_error = lambda *a: None  # the browser hangs up on a video once it has enough
     threading.Thread(target=server.serve_forever, daemon=True).start()
     page = browser.new_page(viewport=size)
     outside, errors = [], []

@@ -42,7 +42,7 @@ This project treats that as the main problem. The queue
 * 8 carry small letters in a corner that look like a signature and cannot be read. The picture model made them up.
 * 0 were left out as unfit to show. The list is in `data/picture_review.json`.
 
-The times are provisional. Other heavy programs ran on the laptop (average processor load 80%). `python tools/repeat_timings.py` measures them again on a quiet computer. Its last run (provisional) gave 6.17 s for a picture and 23.0 s for loading the model.
+The times are provisional. Other heavy programs ran on the laptop (average processor load 80%). `python tools/repeat_timings.py` measures them again on a quiet computer. The latest measurement (provisional: three pictures in one run on a busy computer) gave 6.17 s for a picture and 23.0 s for loading the model.
 
 ### The same orders, three ways to send them
 

@@ -120,7 +120,16 @@ class ModelWriter:
             "keep_alive": 0,  # leave memory straight away: the picture model needs the room
             "messages": [{"role": "system", "content": RULES}, {"role": "user", "content": prompt}]})
         reply.raise_for_status()
+        self._wait_until_gone()
         return json.loads(reply.json()["message"]["content"])
+
+    def _wait_until_gone(self):
+        """keep_alive 0 asks the model to leave. Give it up to ten seconds to really be gone."""
+        for _ in range(50):
+            loaded = self.client.get("/api/ps", timeout=5).json().get("models", [])
+            if self.s.llm_model not in [m["name"] for m in loaded]:
+                return
+            time.sleep(0.2)
 
     def _with_retries(self, kind, prompt, format_, max_tokens, check, fallback):
         problems, start = [], time.perf_counter()

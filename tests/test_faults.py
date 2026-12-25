@@ -5,6 +5,8 @@ import pytest
 from PIL import Image
 
 from app import projects
+from app.engine import Engine
+from app.providers.http_service import HttpPictureService
 from tests.conftest import Service
 
 LOST_REPLY = {"on": "submit", "kind": "lost_reply", "delay_s": 0.8}
@@ -203,6 +205,20 @@ def test_without_keys_giving_up_counts_it_as_bought(unsure):
     rig, pid = unsure
     rig.do(projects.decide, rig.jobs()[0]["id"], "give_up")
     assert rig.state(pid) == "needs_person" and rig.money(pid) == (16, 0)
+
+
+def test_without_keys_a_restart_does_not_guess(make_rig):
+    """The server comes back while the picture service is off, so it cannot ask what the service can do."""
+    rig = make_rig(keys=False, seconds=0.5, max_in_flight=1)
+    pid = rig.project()
+    rig.provider.submit = lambda request, key: (_ for _ in ()).throw(KeyboardInterrupt)  # the server dies while sending
+    with pytest.raises(KeyboardInterrupt):
+        rig.engine.tick()
+    rig.service.stop()
+    fresh = HttpPictureService(rig.settings.picture_url, 0.3)
+    engine = Engine(rig.db, fresh, rig.settings, rig.writer, None)
+    engine.recover()
+    assert rig.jobs()[0]["state"] == "needs_person" and rig.money(pid) == (0, 4)
 
 
 # -- stop -------------------------------------------------------------------------------------------

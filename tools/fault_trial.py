@@ -61,6 +61,8 @@ def loop_part(s, folder, with_key, kills):
         process[0].wait(170)
     finally:
         process[0].kill()
+    if not (out / "finished").exists():
+        raise RuntimeError(f"the loop did not reach its end, see {folder / 'tools.log'}")
     bill = s.bill()
     per, cents = charges_per_picture(bill), {}
     for prompt, n in per.items():

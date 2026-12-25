@@ -13,9 +13,12 @@ GOOD = {"title": "The Small Boat", "subject": "a white paper boat", "look": "sof
 def model(tmp_path, answers):
     """A ModelWriter that talks to a pretend Ollama."""
     writer = ModelWriter(Settings(work_dir=tmp_path))
-    writer.seen = []
+    writer.seen, writer.still_loaded = [], 3
 
     def reply(request):
+        if request.url.path == "/api/ps":
+            writer.still_loaded = max(0, writer.still_loaded - 1)
+            return httpx.Response(200, json={"models": [{"name": "qwen3.5:4b"}] if writer.still_loaded else []})
         body = json.loads(request.content)
         writer.seen.append(body)
         a = answers[min(len(writer.seen), len(answers)) - 1]
@@ -39,6 +42,7 @@ def test_it_leaves_memory_after_every_call(tmp_path):
     w = model(tmp_path, [{"questions": ["Who is it for"]}])
     assert w.questions("a boat") == (["Who is it for?"], "local language model")
     assert all(body["keep_alive"] == 0 for body in w.seen)
+    assert w.still_loaded == 0, "it did not wait until the model was gone"
 
 
 def test_bad_answers_are_asked_again_then_replaced(tmp_path):

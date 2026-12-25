@@ -84,8 +84,8 @@ def draw(s, log, deadline):
 
 
 def clip_check(path):
-    out = subprocess.run(["ffprobe", "-v", "error", "-print_format", "json", "-show_format", str(path)], capture_output=True, text=True)
-    return round(float(json.loads(out.stdout)["format"]["duration"]), 1) if out.returncode == 0 else None
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)], capture_output=True, text=True)
+    return round(float(out.stdout), 1) if out.returncode == 0 else None
 
 
 def report(s, log):

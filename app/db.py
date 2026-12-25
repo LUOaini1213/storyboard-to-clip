@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS jobs(
   id TEXT PRIMARY KEY, project_id TEXT NOT NULL REFERENCES projects(id), kind TEXT NOT NULL,
   shot INTEGER NOT NULL, revision INTEGER NOT NULL, state TEXT NOT NULL, request TEXT NOT NULL,
   price_cents INTEGER NOT NULL DEFAULT 0, key_no INTEGER NOT NULL DEFAULT 1,
-  maybe_sent INTEGER NOT NULL DEFAULT 0, provider_id TEXT, tries INTEGER NOT NULL DEFAULT 0,
+  maybe_sent INTEGER NOT NULL DEFAULT 0, keys_ok INTEGER NOT NULL DEFAULT 0, provider_id TEXT, tries INTEGER NOT NULL DEFAULT 0,
   next_at REAL NOT NULL, progress REAL NOT NULL DEFAULT 0, reason TEXT, file TEXT, draw_s REAL,
   created_at REAL NOT NULL, sent_at REAL, finished_at REAL,
   UNIQUE(project_id, kind, shot, revision));

@@ -42,6 +42,7 @@ BREAKS = [  # what is broken, file, old text, new text, the tests that must noti
     ("a double click orders twice", "app/projects.py", "    if row:\n        if row[\"body_hash\"]", "    if False:\n        if row[\"body_hash\"]", "tests/test_api.py::test_double_click_orders_once"),
     ("a restart forgets requests on their way", "app/engine.py", "WHERE state='sending'\").fetchall():", "WHERE state='nothing'\").fetchall():", R + "test_kill_the_server_at[before_send-sending-0]"),
     ("a restart sends with a new key", "app/engine.py", "state=state, maybe_sent=1, provider_id=provider_id,", "state=state, maybe_sent=1, key_no=j[\"key_no\"] + 1, provider_id=provider_id,", R + "test_kill_the_server_at[after_send-sending-1]"),
+    ("a restart guesses what the service can do", "app/engine.py", 'if not j["keys_ok"]:', "if not self.provider.accepts_keys:", F + "test_without_keys_a_restart_does_not_guess"),
     ("two servers may share one folder", "app/main.py", 'raise SystemExit("another server', 'print("another server', R + "test_two_servers_cannot_share_one_folder"),
     ("the language model stays in memory", "app/writer.py", '"keep_alive": 0,', '"keep_alive": 300,', "tests/test_writer.py::test_it_leaves_memory_after_every_call"),
 ]

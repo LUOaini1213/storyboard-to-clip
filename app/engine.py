@@ -92,9 +92,13 @@ class Engine:
                 c.execute("UPDATE jobs SET state='queued', next_at=? WHERE id=?", (now, j["id"]))
             for j in c.execute("SELECT * FROM jobs WHERE state='sending'").fetchall():
                 # The request may be out there. This is not the job's fault, so it does not use up a try.
+                # keys_ok was saved with the job: the picture service may be off right now, and guessing could buy twice.
                 reason, state, provider_id = "the server stopped while this request was being sent", "queued", None
-                if not self.provider.accepts_keys:
-                    provider_id = self.provider.lookup(send_key(j))  # the answer may have reached this computer
+                if not j["keys_ok"]:
+                    try:
+                        provider_id = self.provider.lookup(send_key(j))  # the answer may have reached this computer
+                    except NoAnswer:
+                        pass
                     state = "drawing" if provider_id else "needs_person"
                 self._move(c, j, "sending", state=state, maybe_sent=1, provider_id=provider_id, next_at=now, reason=reason)
             for p in c.execute("SELECT DISTINCT project_id FROM jobs WHERE state IN "
@@ -161,7 +165,7 @@ class Engine:
             except ledger.OverCap as e:
                 self._ask_for_budget(c, job, e, now)
                 return True
-            self._move(c, job, "queued", state="sending", sent_at=now, reason="")
+            self._move(c, job, "queued", state="sending", sent_at=now, reason="", keys_ok=int(self.provider.accepts_keys))
             emit_money(c, job["project_id"], now)
         self._send(job)
         return True
@@ -271,7 +275,7 @@ class Engine:
                 self._try_again(c, job, "drawing", status.error or "the drawing failed", key_no=job["key_no"] + 1,
                                 maybe_sent=0, provider_id=None, progress=0.0)
                 emit_money(c, project, now)
-            elif self.provider.accepts_keys:
+            elif job["keys_ok"]:
                 self._try_again(c, job, "drawing", "the service does not know this picture any more", provider_id=None)
             else:
                 self._move(c, job, "drawing", state="needs_person", reason="the service does not know this picture any more")
@@ -313,7 +317,7 @@ class Engine:
         if now - job["sent_at"] < self.settings.reply_timeout_s + self.settings.settle_s:
             return False
         try:
-            found = self.provider.lookup(send_key(job)) if self.provider.accepts_keys else job["provider_id"]
+            found = self.provider.lookup(send_key(job)) if job["keys_ok"] else job["provider_id"]
         except NoAnswer:
             self._later(job, 4 * self.settings.poll_s)
             return False

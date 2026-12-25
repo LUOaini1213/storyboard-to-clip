@@ -13,6 +13,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def read(name):
+    if name == "page_check" and not (ROOT / "results" / "page_check.json").exists():
+        return {"checks": 0, "passed": 0}  # the page has to be built once before it can be checked
     return json.loads((ROOT / "results" / f"{name}.json").read_text(encoding="utf8"))
 
 
@@ -29,7 +31,7 @@ def values():
         "draw_median": run["draw_s"]["median"], "draw_least": run["draw_s"]["least"], "draw_most": run["draw_s"]["most"],
         "draw_minutes": run["drawing_minutes_in_all"], "write_minutes": run["writer"]["minutes_in_all"], "write_calls": run["writer"]["calls"],
         "write_by_model": run["writer"]["by_model"], "run_load": max(run["cpu_load_percent"]),
-        "left_out": sum(not r["publish"] for r in review.values()), "off": sum(bool(r.get("off")) for r in review.values()), "looked_at": len(review),
+        "left_out": sum(not r["publish"] for r in review.values()), "off": sum(bool(r.get("off")) for r in review.values()), "looked_at": len(review), "marks": sum(bool(r.get("mark")) for r in review.values()),
         "kill_kills": kill["kills"], "kill_pictures": kill["pictures"], "kill_double": kill["paid_more_than_once"], "kill_missing": kill["missing"],
         "breaks": breaks["breaks"], "caught": breaks["caught"], "page_checks": page["checks"], "page_passed": page["passed"],
         "time_draw": timing["median_draw_s"], "time_load": timing["median_load_s"], "time_mb": round(timing["most_process_mb"] / 1000, 1),
@@ -40,6 +42,11 @@ def values():
         name = {"Plain loop": "plain", "Loop with a request key": "key", "This queue": "queue"}[r["caller"]] + ("_kill" if r["kills"] else "")
         v[f"{name}_double"], v[f"{name}_cap"], v[f"{name}_missing"], v[f"{name}_kills"] = (
             r["paid_more_than_once"], r["projects_above_cap"], r["missing"], r["kills"])
+    lost = v["key_kill_double"]
+    v["key_kill_text"] = (f"With {v['key_kill_kills']} kills it paid twice for {lost} picture{'s' if lost != 1 else ''}." if lost
+                          else "In this trial the kills did not hit it at a bad moment.")
+    v["key_text"] = ("**Without a kill it did as well as the queue.**" if not v["key_double"] + v["key_cap"] + v["key_missing"]
+                     else f"Without a kill it still paid twice for {v['key_double']} and missed {v['key_missing']} pictures.")
     return v
 
 

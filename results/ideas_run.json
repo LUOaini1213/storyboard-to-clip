@@ -1,0 +1,335 @@
+{
+ "what": "Ten fixed ideas, four pictures each, local image model, practice faults on. Money is simulated.",
+ "ideas_finished": 10,
+ "ideas": 10,
+ "pictures": 40,
+ "server_kills": 2,
+ "kills": [
+  {
+   "finished_before": 10,
+   "progress_of_picture_being_drawn": 0.25
+  },
+  {
+   "finished_before": 27,
+   "progress_of_picture_being_drawn": 0.25
+  }
+ ],
+ "faults_that_struck": {
+  "rate_limit": 5,
+  "no_answer": 3,
+  "lost_reply": 5,
+  "lost_request": 2,
+  "draw_fails": 3
+ },
+ "requests_received_twice_or_more": 6,
+ "most_charges_for_one_picture": 1,
+ "simulated_cents_on_the_bill": 160,
+ "ledger_equals_bill": true,
+ "projects_above_cap": 0,
+ "picture": {
+  "width": 640,
+  "height": 384,
+  "steps": 4,
+  "device": "Intel Iris Xe (built-in graphics)"
+ },
+ "draw_s": {
+  "median": 5.94,
+  "least": 4.0,
+  "most": 41.26,
+  "sum_minutes": 4.5
+ },
+ "drawing_minutes_in_all": 5.9,
+ "under_3_hours": true,
+ "cpu_load_percent": [
+  80
+ ],
+ "timing": "provisional: other heavy programs were running",
+ "writer": {
+  "calls": 20,
+  "by_model": 20,
+  "asked_again": 0,
+  "median_s": 42.6,
+  "minutes_in_all": 12.3,
+  "device": "processor only"
+ },
+ "per_idea": [
+  {
+   "id": "balcony-robot",
+   "idea": "A little garden robot looks after a tomato plant on a balcony",
+   "state": "done",
+   "writer": "local language model",
+   "cap_cents": 20,
+   "questions": [
+    "What color is the garden robot?",
+    "Is there anyone else on the balcony with it?"
+   ],
+   "pictures_done": 4,
+   "failed_tries": 0,
+   "draw_s": [
+    41.26,
+    4.03,
+    4.04,
+    4.0
+   ],
+   "charges_per_picture": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "highest_charges_plus_holds": 16,
+   "clip_s": 11.6,
+   "minutes_from_order_to_clip": 1.5
+  },
+  {
+   "id": "lighthouse-bread",
+   "idea": "A baker brings fresh bread to a lighthouse by rowing boat",
+   "state": "done",
+   "writer": "local language model",
+   "cap_cents": 20,
+   "questions": [
+    "What color is the bread being carried in the boat?",
+    "Is there a person inside the lighthouse waiting for the bread?"
+   ],
+   "pictures_done": 4,
+   "failed_tries": 1,
+   "draw_s": [
+    4.54,
+    7.9,
+    4.04,
+    4.7
+   ],
+   "charges_per_picture": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "highest_charges_plus_holds": 16,
+   "clip_s": 11.6,
+   "minutes_from_order_to_clip": 1.6
+  },
+  {
+   "id": "lost-umbrella",
+   "idea": "A yellow umbrella blows through a rainy town and finds its way home",
+   "state": "done",
+   "writer": "local language model",
+   "cap_cents": 20,
+   "questions": [
+    "What kind of yellow umbrella is it—does it have a handle or look like a flower?"
+   ],
+   "pictures_done": 4,
+   "failed_tries": 1,
+   "draw_s": [
+    6.02,
+    6.72,
+    6.13,
+    6.38
+   ],
+   "charges_per_picture": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "highest_charges_plus_holds": 16,
+   "clip_s": 11.6,
+   "minutes_from_order_to_clip": 2.1
+  },
+  {
+   "id": "night-library",
+   "idea": "A cat walks through a quiet library at night",
+   "state": "done",
+   "writer": "local language model",
+   "cap_cents": 20,
+   "questions": [
+    "What time of night is it, and what kind of lighting (e.g., warm lamps or cool moonlight) should be in the library?",
+    "Should the cat be alone, or are there other animals or shadows in the scene?"
+   ],
+   "pictures_done": 4,
+   "failed_tries": 0,
+   "draw_s": [
+    6.51,
+    6.0,
+    5.58,
+    5.37
+   ],
+   "charges_per_picture": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "highest_charges_plus_holds": 16,
+   "clip_s": 11.6,
+   "minutes_from_order_to_clip": 2.4
+  },
+  {
+   "id": "paper-boat",
+   "idea": "A paper boat travels down a small stream in spring",
+   "state": "done",
+   "writer": "local language model",
+   "cap_cents": 20,
+   "questions": [
+    "What specific color should the paper boat be?",
+    "Are there any other objects, like small stones or fallen leaves, floating in the stream alongside the boat?"
+   ],
+   "pictures_done": 4,
+   "failed_tries": 1,
+   "draw_s": [
+    5.7,
+    5.4,
+    5.68,
+    4.64
+   ],
+   "charges_per_picture": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "highest_charges_plus_holds": 16,
+   "clip_s": 11.6,
+   "minutes_from_order_to_clip": 3.0
+  },
+  {
+   "id": "mountain-tea",
+   "idea": "A traveller makes a cup of tea beside a mountain tent",
+   "state": "done",
+   "writer": "local language model",
+   "cap_cents": 20,
+   "questions": [
+    "What color is the tent?",
+    "What kind of scenery surrounds the mountain?"
+   ],
+   "pictures_done": 4,
+   "failed_tries": 1,
+   "draw_s": [
+    5.2,
+    5.64,
+    5.89,
+    5.94
+   ],
+   "charges_per_picture": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "highest_charges_plus_holds": 16,
+   "clip_s": 11.6,
+   "minutes_from_order_to_clip": 3.3
+  },
+  {
+   "id": "bicycle-market",
+   "idea": "A bicycle with a basket of flowers rides to the weekend market",
+   "state": "done",
+   "writer": "local language model",
+   "cap_cents": 20,
+   "questions": [
+    "What color is the bicycle?",
+    "What kind of flowers are in the basket?"
+   ],
+   "pictures_done": 4,
+   "failed_tries": 2,
+   "draw_s": [
+    5.85,
+    6.06,
+    5.61,
+    5.62
+   ],
+   "charges_per_picture": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "highest_charges_plus_holds": 16,
+   "clip_s": 11.6,
+   "minutes_from_order_to_clip": 4.0
+  },
+  {
+   "id": "snow-post",
+   "idea": "A fox delivers letters in a snowy forest village",
+   "state": "done",
+   "writer": "local language model",
+   "cap_cents": 20,
+   "questions": [
+    "What specific type of letter is being delivered? Is it a single package or a bundle?",
+    "Is there a person receiving the letters, or is the fox placing them in a mailbox or on a porch?"
+   ],
+   "pictures_done": 4,
+   "failed_tries": 0,
+   "draw_s": [
+    5.85,
+    6.52,
+    5.69,
+    8.5
+   ],
+   "charges_per_picture": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "highest_charges_plus_holds": 16,
+   "clip_s": 11.6,
+   "minutes_from_order_to_clip": 4.3
+  },
+  {
+   "id": "rooftop-stars",
+   "idea": "Two friends build a small telescope on a rooftop and look at the stars",
+   "state": "done",
+   "writer": "local language model",
+   "cap_cents": 20,
+   "questions": [
+    "What kind of setting is the rooftop in—urban with city lights nearby, or rural under a dark sky?",
+    "Are the friends wearing anything specific like hats or jackets, or should they be in casual everyday clothes?"
+   ],
+   "pictures_done": 4,
+   "failed_tries": 2,
+   "draw_s": [
+    6.73,
+    6.12,
+    6.19,
+    6.71
+   ],
+   "charges_per_picture": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "highest_charges_plus_holds": 16,
+   "clip_s": 11.6,
+   "minutes_from_order_to_clip": 5.0
+  },
+  {
+   "id": "clay-bowl",
+   "idea": "A potter shapes a clay bowl from a lump of clay to a finished blue bowl",
+   "state": "done",
+   "writer": "local language model",
+   "cap_cents": 20,
+   "questions": [
+    "What color should the finished bowl be? (e.g., blue, green, brown)?"
+   ],
+   "pictures_done": 4,
+   "failed_tries": 0,
+   "draw_s": [
+    6.49,
+    6.25,
+    6.17,
+    6.11
+   ],
+   "charges_per_picture": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "highest_charges_plus_holds": 16,
+   "clip_s": 11.6,
+   "minutes_from_order_to_clip": 5.4
+  }
+ ]
+}

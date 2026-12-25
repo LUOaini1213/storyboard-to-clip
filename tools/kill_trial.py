@@ -29,6 +29,10 @@ RANDOM_KILLS = 14
 def at_points(s):
     """Two rounds over the four points. In each round one picture is interrupted four times."""
     for i, point in enumerate(POINTS * 2):
+        if i == len(POINTS):
+            s.start_server()  # let the first round finish before the second one begins
+            s.until(lambda: s.http.get("/api/projects").json()[0]["state"] == "done", 60, "the first round")
+            s.kill_server()
         (s.start_server if i else s.start)(PAUSE_AT=point, MAX_IN_FLIGHT=1)
         if i % len(POINTS) == 0:
             s.make_project(f"round {i} a red kite", cap=16)

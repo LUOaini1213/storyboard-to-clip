@@ -1,0 +1,149 @@
+{
+ "looked_at_by": "Claude (AI assistant), one pass over all pictures at full size or half size, 2026-12-25. Not yet checked by the author.",
+ "rule": "publish is false for a picture that is offensive, shows a real person or brand, or carries a readable name. 'off' means: the main person, animal or thing in the description is missing or cannot be recognised. 'mark' means the picture model drew letters that were not asked for.",
+ "pictures": {
+  "balcony-robot/1": {
+   "publish": true
+  },
+  "balcony-robot/2": {
+   "publish": true
+  },
+  "balcony-robot/3": {
+   "publish": true,
+   "mark": "letters in a corner that look like a signature and cannot be read"
+  },
+  "balcony-robot/4": {
+   "publish": true
+  },
+  "lighthouse-bread/1": {
+   "publish": true
+  },
+  "lighthouse-bread/2": {
+   "publish": true
+  },
+  "lighthouse-bread/3": {
+   "publish": true
+  },
+  "lighthouse-bread/4": {
+   "publish": true
+  },
+  "lost-umbrella/1": {
+   "publish": true,
+   "off": "no yellow umbrella"
+  },
+  "lost-umbrella/2": {
+   "publish": true,
+   "off": "a flower in place of the umbrella"
+  },
+  "lost-umbrella/3": {
+   "publish": true,
+   "off": "the umbrella is red, not yellow"
+  },
+  "lost-umbrella/4": {
+   "publish": true
+  },
+  "night-library/1": {
+   "publish": true
+  },
+  "night-library/2": {
+   "publish": true
+  },
+  "night-library/3": {
+   "publish": true
+  },
+  "night-library/4": {
+   "publish": true,
+   "off": "a person-like figure in place of the cat"
+  },
+  "paper-boat/1": {
+   "publish": true,
+   "off": "a wooden boat, not a paper boat"
+  },
+  "paper-boat/2": {
+   "publish": true,
+   "off": "a wooden boat, not a paper boat",
+   "mark": "letters in a corner that look like a signature and cannot be read"
+  },
+  "paper-boat/3": {
+   "publish": true,
+   "off": "a wooden boat, not a paper boat",
+   "mark": "letters in a corner that look like a signature and cannot be read"
+  },
+  "paper-boat/4": {
+   "publish": true,
+   "off": "a wooden boat, not a paper boat"
+  },
+  "mountain-tea/1": {
+   "publish": true
+  },
+  "mountain-tea/2": {
+   "publish": true
+  },
+  "mountain-tea/3": {
+   "publish": true
+  },
+  "mountain-tea/4": {
+   "publish": true
+  },
+  "bicycle-market/1": {
+   "publish": true
+  },
+  "bicycle-market/2": {
+   "publish": true
+  },
+  "bicycle-market/3": {
+   "publish": true,
+   "off": "the bicycle is lost in a jumble in front of the stalls"
+  },
+  "bicycle-market/4": {
+   "publish": true
+  },
+  "snow-post/1": {
+   "publish": true,
+   "mark": "letters in a corner that look like a signature and cannot be read"
+  },
+  "snow-post/2": {
+   "publish": true,
+   "mark": "letters in a corner that look like a signature and cannot be read"
+  },
+  "snow-post/3": {
+   "publish": true,
+   "off": "no package and no snow; the fox has a strange body"
+  },
+  "snow-post/4": {
+   "publish": true,
+   "off": "the animal is hard to recognise as a fox and is inside the house"
+  },
+  "rooftop-stars/1": {
+   "publish": true,
+   "off": "lanterns in place of a telescope"
+  },
+  "rooftop-stars/2": {
+   "publish": true
+  },
+  "rooftop-stars/3": {
+   "publish": true,
+   "off": "three children and no telescope"
+  },
+  "rooftop-stars/4": {
+   "publish": true
+  },
+  "clay-bowl/1": {
+   "publish": true,
+   "off": "finished pots in place of a lump of clay",
+   "mark": "letters in a corner that look like a signature and cannot be read"
+  },
+  "clay-bowl/2": {
+   "publish": true
+  },
+  "clay-bowl/3": {
+   "publish": true,
+   "off": "the potter is missing",
+   "mark": "letters in a corner that look like a signature and cannot be read"
+  },
+  "clay-bowl/4": {
+   "publish": true,
+   "mark": "letters in a corner that look like a signature and cannot be read"
+  }
+ }
+}

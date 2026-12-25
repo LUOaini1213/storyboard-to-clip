@@ -125,7 +125,7 @@ whatever the pictures look like.
 
 ## Picture size and speed
 
-Chosen from one measured picture before the batch, see "Changes" below.
+640 x 384 pixels and 4 steps, chosen from the first measured pictures before the batch. See "Changes" below.
 
 ## Safety and content
 
@@ -150,3 +150,11 @@ for a public service.
 * 2026-12-25, after the first ten storyboards and before any picture of the batch: two questions had been cut off in the middle, because
   the program kept only 18 words. The limit is now 30. One storyboard followed "two blue hands" in place of two friends, so the
   instruction for the main character is now more exact. All ten storyboards were then written again. No pass mark was changed.
+* 2026-12-25, after the ten ideas were run: a review found that a restarted server guessed "this service knows request keys" when the picture
+  service was off at that moment. With a service that ignores keys, that guess could have bought a picture twice. The answer is now
+  saved with every request, and a test covers it. The same test found that the server could not start in that case; that is fixed too.
+  The ten ideas ran with a service that knows keys, where this code path does the same as before, so that run was not repeated.
+  The fault trial, the kill trial and the mutation check were all made with the final code.
+* The first try of the kill trial hung, because its script asked a frozen server for a new storyboard. The script was fixed, not the server.
+* The look at the pictures showed letters that resemble signatures on 8 pictures. They cannot be read as a name, so the pictures are published and the
+  number is in the README.

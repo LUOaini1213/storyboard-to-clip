@@ -1,0 +1,15 @@
+{
+  "note": "Ten fixed ideas, written before any picture was made. 'details' is sent as the answer to whatever the writer asks.",
+  "ideas": [
+    {"id": "balcony-robot", "idea": "A little garden robot looks after a tomato plant on a balcony", "details": "For children. Sunny morning, warm and hopeful."},
+    {"id": "lighthouse-bread", "idea": "A baker brings fresh bread to a lighthouse by rowing boat", "details": "For families. Early dawn, calm sea, soft light."},
+    {"id": "lost-umbrella", "idea": "A yellow umbrella blows through a rainy town and finds its way home", "details": "For all ages. Rainy afternoon, playful mood."},
+    {"id": "night-library", "idea": "A cat walks through a quiet library at night", "details": "For children at bedtime. Night, cosy lamps, peaceful."},
+    {"id": "paper-boat", "idea": "A paper boat travels down a small stream in spring", "details": "For all ages. Bright spring day, gentle and curious."},
+    {"id": "mountain-tea", "idea": "A traveller makes a cup of tea beside a mountain tent", "details": "For hikers. Cold clear morning, slow and calm."},
+    {"id": "bicycle-market", "idea": "A bicycle with a basket of flowers rides to the weekend market", "details": "For a town newsletter. Late morning, cheerful colours."},
+    {"id": "snow-post", "idea": "A fox delivers letters in a snowy forest village", "details": "For children. Winter evening, warm windows, friendly."},
+    {"id": "rooftop-stars", "idea": "Two friends build a small telescope on a rooftop and look at the stars", "details": "For a science club. Clear night, full of wonder."},
+    {"id": "clay-bowl", "idea": "A potter shapes a clay bowl from a lump of clay to a finished blue bowl", "details": "For a craft class. Afternoon light in a workshop, quiet and careful."}
+  ]
+}

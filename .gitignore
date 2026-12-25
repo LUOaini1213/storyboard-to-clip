@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+models/
+work/
+web/dist/
+*.log
+kernel.errors.txt

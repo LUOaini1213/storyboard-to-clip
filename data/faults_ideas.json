@@ -1,0 +1,11 @@
+{
+  "label": "Practice faults are switched on: rate limits, silent replies, repeated requests and failed drawings",
+  "rules": [
+    {"on": "submit", "kind": "rate_limit", "at": [2, 11, 12, 27, 40], "retry_after_s": 6},
+    {"on": "submit", "kind": "lost_reply", "at": [5, 16, 24, 38, 47], "delay_s": 8},
+    {"on": "submit", "kind": "lost_request", "at": [8, 31], "delay_s": 8},
+    {"on": "draw", "kind": "draw_fails", "at": [9, 26, 35]},
+    {"on": "status", "kind": "no_answer", "at": [60, 200, 380], "delay_s": 8}
+  ],
+  "send_twice_at": [4, 14, 22, 33, 44]
+}

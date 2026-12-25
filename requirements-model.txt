@@ -1,0 +1,6 @@
+# Only needed to draw real pictures on your own computer
+-r requirements.txt
+numpy==2.4.6
+openvino==2026.5.1
+openvino-genai==2026.5.1.0
+openvino-tokenizers==2026.5.1.0

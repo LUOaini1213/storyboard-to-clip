@@ -1,0 +1,73 @@
+{
+ "what": "The first pictures, used to choose the picture size. Other heavy programs were running (see cpu_load_percent_during), so every time here is provisional. Repeat with: python tools/repeat_timings.py",
+ "runs": [
+  {
+   "setup": "first picture ever; model accepts any size; nothing in the cache",
+   "device": "GPU.0",
+   "width": 512,
+   "height": 512,
+   "steps": 4,
+   "load_s": 194.2,
+   "draw_s": [
+    71.8
+   ],
+   "peak_process_mb": 5443,
+   "free_memory_used_mb": 4264,
+   "cpu_load_percent_during": 99.1,
+   "threads": "2",
+   "at": "2026-12-25T12:22:54"
+  },
+  {
+   "setup": "model accepts any size; compiled parts in the cache",
+   "device": "GPU.0",
+   "width": 512,
+   "height": 512,
+   "steps": 4,
+   "load_s": 130.3,
+   "draw_s": [
+    12.46,
+    7.15,
+    8.13
+   ],
+   "peak_process_mb": 4868,
+   "free_memory_used_mb": 3993,
+   "cpu_load_percent_during": 100.0,
+   "threads": "2",
+   "at": "2026-12-25T12:27:03"
+  },
+  {
+   "setup": "model fixed to one size; nothing in the cache",
+   "device": "GPU.0",
+   "width": 640,
+   "height": 384,
+   "steps": 4,
+   "load_s": 178.6,
+   "draw_s": [
+    7.16
+   ],
+   "peak_process_mb": 4914,
+   "free_memory_used_mb": 1913,
+   "cpu_load_percent_during": 95.9,
+   "threads": "2",
+   "at": "2026-12-25T12:31:17"
+  },
+  {
+   "setup": "model fixed to one size; compiled model in the cache",
+   "device": "GPU.0",
+   "width": 640,
+   "height": 384,
+   "steps": 4,
+   "load_s": 23.0,
+   "draw_s": [
+    5.47,
+    6.17,
+    7.1
+   ],
+   "peak_process_mb": 3371,
+   "free_memory_used_mb": 3260,
+   "cpu_load_percent_during": 98.7,
+   "threads": "2",
+   "at": "2026-12-25T12:32:14"
+  }
+ ]
+}

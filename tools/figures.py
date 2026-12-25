@@ -1,6 +1,6 @@
 """Every number in README.md and on the recorded page comes from the files in results/, through this one place.
 
-    python tools/numbers.py        writes README.md from docs/README.in.md
+    python tools/figures.py        writes README.md from docs/README.in.md
 """
 from __future__ import annotations
 
@@ -42,6 +42,8 @@ def values():
         name = {"Plain loop": "plain", "Loop with a request key": "key", "This queue": "queue"}[r["caller"]] + ("_kill" if r["kills"] else "")
         v[f"{name}_double"], v[f"{name}_cap"], v[f"{name}_missing"], v[f"{name}_kills"] = (
             r["paid_more_than_once"], r["projects_above_cap"], r["missing"], r["kills"])
+    v["timing_text"] = (f"`python tools/repeat_timings.py` measures them again on a quiet computer. Its last run ({timing['status']}) gave "
+                        f"{timing['median_draw_s']} s for a picture and {timing['median_load_s']} s for loading the model.")
     lost = v["key_kill_double"]
     v["key_kill_text"] = (f"With {v['key_kill_kills']} kills it paid twice for {lost} picture{'s' if lost != 1 else ''}." if lost
                           else "In this trial the kills did not hit it at a bad moment.")

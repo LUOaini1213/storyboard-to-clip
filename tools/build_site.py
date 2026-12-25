@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from app.clip import ClipMaker  # noqa: E402
-from tools.numbers import about_lines  # noqa: E402
+from tools.figures import about_lines  # noqa: E402
 
 WORK, OUT = ROOT / "work" / "ideas", ROOT / "site" / "replay"
 IDEAS = json.loads((ROOT / "data" / "ideas.json").read_text(encoding="utf8"))["ideas"]

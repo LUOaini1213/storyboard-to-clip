@@ -1,0 +1,176 @@
+{
+ "what": "The code was broken on purpose in one place at a time. 'caught' means a test turned red.",
+ "breaks": 24,
+ "caught": 24,
+ "same_tests_pass_without_a_break": true,
+ "rows": [
+  {
+   "break": "the cap ignores money on hold",
+   "file": "app/ledger.py",
+   "test": "test_holds_count_against_the_cap",
+   "caught": true,
+   "exit": 1
+  },
+  {
+   "break": "the cap may be passed by one picture",
+   "file": "app/ledger.py",
+   "test": "test_the_cap_stops_and_asks",
+   "caught": true,
+   "exit": 1
+  },
+  {
+   "break": "the cap stops one step too early",
+   "file": "app/ledger.py",
+   "test": "test_the_cap_may_be_reached_exactly",
+   "caught": true,
+   "exit": 1
+  },
+  {
+   "break": "a charge can be written twice",
+   "file": "app/ledger.py",
+   "test": "test_ledger_rules",
+   "caught": true,
+   "exit": 1
+  },
+  {
+   "break": "no hold before a request leaves",
+   "file": "app/engine.py",
+   "test": "test_money_is_on_hold_before_the_request_leaves",
+   "caught": true,
+   "exit": 1
+  },
+  {
+   "break": "a finished picture is not charged",
+   "file": "app/engine.py",
+   "test": "test_four_pictures_four_charges",
+   "caught": true,
+   "exit": 1
+  },
+  {
+   "break": "half of a failed step is saved",
+   "file": "app/db.py",
+   "test": "test_a_step_that_fails_saves_nothing",
+   "caught": true,
+   "exit": 1
+  },
+  {
+   "break": "a new key after silence",
+   "file": "app/engine.py",
+   "test": "test_lost_reply_is_sent_again_with_the_same_key",
+   "caught": true,
+   "exit": 1
+  },
+  {
+   "break": "the service forgets request keys",
+   "file": "picture_service/store.py",
+   "test": "test_lost_reply_is_sent_again_with_the_same_key",
+   "caught": true,
+   "exit": 1
+  },
+  {
+   "break": "silence is taken for 'never sent'",
+   "file": "app/providers/http_service.py",
+   "test": "test_gives_up_and_asks_when_it_cannot_know",
+   "caught": true,
+   "exit": 1
+  },
+  {
+   "break": "Retry-After is ignored",
+   "file": "app/engine.py",
+   "test": "test_rate_limit_waits_and_costs_nothing",
+   "caught": true,
+   "exit": 1
+  },
+  {
+   "break": "a rate limit holds back one job only",
+   "file": "app/engine.py",
+   "test": "test_rate_limit_holds_back_the_whole_queue",
+   "caught": true,
+   "exit": 1
+  },
+  {
+   "break": "the waits do not grow",
+   "file": "app/engine.py",
+   "test": "test_waits_grow_and_have_a_limit",
+   "caught": true,
+   "exit": 1
+  },
+  {
+   "break": "a failed drawing keeps its hold",
+   "file": "app/engine.py",
+   "test": "test_failed_drawing_gets_a_new_key_and_no_charge",
+   "caught": true,
+   "exit": 1
+  },
+  {
+   "break": "sends again to a service without keys",
+   "file": "app/engine.py",
+   "test": "test_without_keys_it_asks_and_does_not_send_again",
+   "caught": true,
+   "exit": 1
+  },
+  {
+   "break": "an unknown picture is not counted as bought",
+   "file": "app/projects.py",
+   "test": "test_without_keys_sending_again_counts_the_unknown_one_as_bought",
+   "caught": true,
+   "exit": 1
+  },
+  {
+   "break": "a blank picture passes as good",
+   "file": "app/engine.py",
+   "test": "test_blank_picture_is_not_passed_off_as_good",
+   "caught": true,
+   "exit": 1
+  },
+  {
+   "break": "stop forgets a request without an answer",
+   "file": "app/projects.py",
+   "test": "test_stop_finds_out_about_a_request_without_an_answer",
+   "caught": true,
+   "exit": 1
+  },
+  {
+   "break": "a double click orders twice",
+   "file": "app/projects.py",
+   "test": "test_double_click_orders_once",
+   "caught": true,
+   "exit": 1
+  },
+  {
+   "break": "a restart forgets requests on their way",
+   "file": "app/engine.py",
+   "test": "test_kill_the_server_at[before_send-sending-0]",
+   "caught": true,
+   "exit": 1
+  },
+  {
+   "break": "a restart sends with a new key",
+   "file": "app/engine.py",
+   "test": "test_kill_the_server_at[after_send-sending-1]",
+   "caught": true,
+   "exit": 1
+  },
+  {
+   "break": "a restart guesses what the service can do",
+   "file": "app/engine.py",
+   "test": "test_without_keys_a_restart_does_not_guess",
+   "caught": true,
+   "exit": 1
+  },
+  {
+   "break": "two servers may share one folder",
+   "file": "app/main.py",
+   "test": "test_two_servers_cannot_share_one_folder",
+   "caught": true,
+   "exit": 1
+  },
+  {
+   "break": "the language model stays in memory",
+   "file": "app/writer.py",
+   "test": "test_it_leaves_memory_after_every_call",
+   "caught": true,
+   "exit": 1
+  }
+ ]
+}

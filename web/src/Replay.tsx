@@ -68,8 +68,8 @@ export function Replay() {
       </header>
       <main>
         <p className="lead">
-          One sentence becomes a storyboard, four pictures and a short clip. The hard part is the queue behind it. It survives a stop of the
-          server, tries again after faults, and never pays twice for one picture.
+          One sentence becomes a storyboard, four pictures and a short clip. The hard part is the queue behind it. It carries on after a stop of
+          the server and tries again after faults. In these tests it never paid twice for a picture. The money is simulated.
         </p>
         {error && <p className="notice trouble" role="alert">{error}</p>}
         {index && (
@@ -81,7 +81,8 @@ export function Replay() {
         {index && (
           <section aria-labelledby="replay-title">
             <h2 id="replay-title" className="section-title">Watch a recorded run</h2>
-            <p>Faults were switched on for these runs on purpose. This page only plays back what was saved. It draws nothing and buys nothing.</p>
+            <p>Faults were switched on for these runs on purpose. This page only plays back what was saved. It draws nothing and buys nothing.
+              The answers to the questions were written in advance, so they do not always fit.</p>
             <div className="player">
               <label htmlFor="run">Idea</label>
               <select id="run" value={runId} onChange={(e) => setRunId(e.target.value)}>

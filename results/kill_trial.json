@@ -1,0 +1,45 @@
+{
+ "what": "The web server process was killed again and again. The picture service kept running. Money is simulated.",
+ "kills": 23,
+ "pictures": 40,
+ "charges": 40,
+ "paid_more_than_once": 0,
+ "missing": 0,
+ "projects_above_cap": 0,
+ "ledger_equals_bill": true,
+ "points": [
+  "before_send",
+  "after_send",
+  "provider_finished",
+  "file_written"
+ ],
+ "parts": [
+  {
+   "pictures": 8,
+   "charges": 8,
+   "paid_more_than_once": 0,
+   "missing": 0,
+   "projects_above_cap": 0,
+   "ledger_equals_bill": true,
+   "faults": {},
+   "part": "at_named_points",
+   "kills": 9,
+   "seconds": 86.4
+  },
+  {
+   "pictures": 32,
+   "charges": 32,
+   "paid_more_than_once": 0,
+   "missing": 0,
+   "projects_above_cap": 0,
+   "ledger_equals_bill": true,
+   "faults": {
+    "lost_reply": 5,
+    "rate_limit": 2
+   },
+   "part": "at_random_moments",
+   "kills": 14,
+   "seconds": 127.6
+  }
+ ]
+}

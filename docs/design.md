@@ -142,7 +142,7 @@ for a public service.
 
 ## Changes
 
-* 2026-12-25, before the batch: the first pictures took 5 to 12 seconds on the built-in graphics chip, and the model needed
+* 2026-12-25, before the batch: the very first picture took 72 seconds, the later ones 5 to 12 seconds, on the built-in graphics chip. The model needed
   3.4 to 5.4 GB while loading (`results/first_pictures.json`). Fixing the model to one size cut the loading time from 130 to 23 seconds.
   Chosen: 640 x 384 pixels, 4 steps. The time limit alone would allow larger pictures. Memory is the reason to stay small:
   the first compile of a larger size may not fit beside other programs.

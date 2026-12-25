@@ -9,22 +9,22 @@ import pytest
 from PIL import Image
 
 from app import ledger
-from tools import numbers
+from tools import figures
 
 ROOT = Path(__file__).resolve().parents[1]
 REPLAY = ROOT / "site" / "replay"
 
 
 def test_readme_numbers_come_from_the_results():
-    assert (ROOT / "README.md").read_text(encoding="utf8") == numbers.render(), "run: python tools/numbers.py"
+    assert (ROOT / "README.md").read_text(encoding="utf8") == figures.render(), "run: python tools/figures.py"
 
 
 def test_the_recorded_page_shows_the_same_numbers():
-    assert json.loads((REPLAY / "index.json").read_text(encoding="utf8"))["about"] == numbers.about_lines(), "run: python tools/build_site.py"
+    assert json.loads((REPLAY / "index.json").read_text(encoding="utf8"))["about"] == figures.about_lines(), "run: python tools/build_site.py"
 
 
 def test_pass_marks():
-    run, kill, trial, breaks = (numbers.read(n) for n in ("ideas_run", "kill_trial", "fault_trial", "mutation_check"))
+    run, kill, trial, breaks = (figures.read(n) for n in ("ideas_run", "kill_trial", "fault_trial", "mutation_check"))
     assert run["most_charges_for_one_picture"] == 1 and run["projects_above_cap"] == 0 and run["ledger_equals_bill"] and run["under_3_hours"]
     assert kill["kills"] >= 20 and kill["paid_more_than_once"] == kill["missing"] == kill["projects_above_cap"] == 0 and kill["ledger_equals_bill"]
     queue = [r for r in trial["rows"] if r["caller"] == "This queue"]

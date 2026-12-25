@@ -32,7 +32,7 @@ This project treats that as the main problem. The queue
 | Server killed while a picture was being drawn | {{kills_in_run}} times |
 | Most charges for one picture | {{most_charges}} |
 | Projects above their cap | {{above_cap}} |
-| Time to draw one picture | {{draw_median}} s in the middle, {{draw_least}} to {{draw_most}} s |
+| Time to draw one picture | {{draw_median}} s (middle value). The slowest took {{draw_most}} s, because it also loaded the model |
 | Time for all pictures and clips, with loading and faults | {{draw_minutes}} minutes |
 | Time for the language model, on the processor only | {{write_minutes}} minutes for {{write_calls}} calls |
 
@@ -42,23 +42,24 @@ This project treats that as the main problem. The queue
 * {{marks}} carry small letters in a corner that look like a signature and cannot be read. The picture model made them up.
 * {{left_out}} were left out as unfit to show. The list is in `data/picture_review.json`.
 
-The times are provisional. Other heavy programs ran on the laptop (processor load up to {{run_load}}%). `python tools/repeat_timings.py` measures them again.
+The times are provisional. Other heavy programs ran on the laptop (average processor load {{run_load}}%). {{timing_text}}
 
 ### The same orders, three ways to send them
 
 The picture service was replaced by a stand-in that draws plain cards in a moment. Each caller got the same {{orders}} orders and the same fault rules.
 Everything is counted on the bill of the service, not in the caller's own books.
+The kills were aimed at the worst moment: right after the service finished a picture, before the caller could know it.
 
 {{trial_table}}
 
-* The plain loop sends again after silence. It paid twice for {{plain_double}} pictures.
+* The plain loop sends again after silence. It paid twice for {{plain_double}} pictures. It does count its own money, but {{plain_cap}} of 15 projects still passed their cap, because it did not know about the second charge.
 * A request key alone fixes that, as long as the script keeps running. {{key_text}}
 * A script that keeps its keys in memory forgets them when it is killed. {{key_kill_text}}
 * The queue keeps its keys and its money on disk. That is the part that a restart needs.
 
 ### Killing the server
 
-The server process was killed {{kill_kills}} times: twice at each of four named points, the rest at random moments. {{kill_missing}} of {{kill_pictures}} pictures were lost and {{kill_double}} were
+The server process was killed {{kill_kills}} times: twice at each of four named points, the rest at other moments. {{kill_missing}} of {{kill_pictures}} pictures were lost and {{kill_double}} were
 paid for twice. The ledger and the bill of the service held the same keys and amounts.
 
 The hardest moment is after the service has finished a picture and before the server has written that down. The charge already exists on the other side.
@@ -104,7 +105,7 @@ python tools/fault_trial.py --fresh                 three callers, the same faul
 python tools/kill_trial.py --fresh                  the kill trial
 python tools/mutation_check.py --fresh              breaks the code on purpose
 python tools/run_ideas.py write ; python tools/run_ideas.py draw ; python tools/run_ideas.py report
-python tools/build_site.py ; python tools/numbers.py
+python tools/build_site.py ; python tools/figures.py
 ```
 
 ## What this does not show

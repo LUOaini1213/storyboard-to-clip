@@ -1,0 +1,87 @@
+{
+ "film": {
+  "file": "film.mp4",
+  "poster": "film.jpg",
+  "seconds": 60,
+  "text": "60 seconds, no sound. 10 ideas, 6 seconds each. Pictures by a local image model, joined with ffmpeg."
+ },
+ "about": [
+  "10 of 10 fixed ideas ended with a clip. That is 40 pictures from a local image model on a laptop's built-in graphics chip.",
+  "18 faults struck on purpose: 5 rate limits, 10 silent replies, 3 failed drawings. The server was also killed 2 times while a picture was being drawn.",
+  "No picture was paid for twice, and no project passed its spending cap. The money is simulated: 4 cents for each picture.",
+  "In a separate trial the server was killed 23 times. 0 of 40 pictures were lost, 0 were paid for twice.",
+  "One picture took 5.94 seconds to draw (middle value) while other programs kept the laptop busy."
+ ],
+ "runs": [
+  {
+   "id": "balcony-robot",
+   "idea": "A little garden robot looks after a tomato plant on a balcony",
+   "state": "done",
+   "events": "balcony-robot.events.json",
+   "happened": "Met on the way: 1 rate limit."
+  },
+  {
+   "id": "lighthouse-bread",
+   "idea": "A baker brings fresh bread to a lighthouse by rowing boat",
+   "state": "done",
+   "events": "lighthouse-bread.events.json",
+   "happened": "Met on the way: 2 rate limits, 1 silent reply."
+  },
+  {
+   "id": "lost-umbrella",
+   "idea": "A yellow umbrella blows through a rainy town and finds its way home",
+   "state": "done",
+   "events": "lost-umbrella.events.json",
+   "happened": "Met on the way: 1 failed drawing, 1 server stop."
+  },
+  {
+   "id": "night-library",
+   "idea": "A cat walks through a quiet library at night",
+   "state": "done",
+   "events": "night-library.events.json",
+   "happened": "Met on the way: 1 server stop."
+  },
+  {
+   "id": "paper-boat",
+   "idea": "A paper boat travels down a small stream in spring",
+   "state": "done",
+   "events": "paper-boat.events.json",
+   "happened": "Met on the way: 1 rate limit, 1 silent reply, 1 server stop."
+  },
+  {
+   "id": "mountain-tea",
+   "idea": "A traveller makes a cup of tea beside a mountain tent",
+   "state": "done",
+   "events": "mountain-tea.events.json",
+   "happened": "Met on the way: 1 silent reply, 1 server stop."
+  },
+  {
+   "id": "bicycle-market",
+   "idea": "A bicycle with a basket of flowers rides to the weekend market",
+   "state": "done",
+   "events": "bicycle-market.events.json",
+   "happened": "Met on the way: 1 rate limit, 1 silent reply, 1 failed drawing, 2 server stops."
+  },
+  {
+   "id": "snow-post",
+   "idea": "A fox delivers letters in a snowy forest village",
+   "state": "done",
+   "events": "snow-post.events.json",
+   "happened": "Met on the way: 2 server stops."
+  },
+  {
+   "id": "rooftop-stars",
+   "idea": "Two friends build a small telescope on a rooftop and look at the stars",
+   "state": "done",
+   "events": "rooftop-stars.events.json",
+   "happened": "Met on the way: 1 silent reply, 1 failed drawing, 2 server stops."
+  },
+  {
+   "id": "clay-bowl",
+   "idea": "A potter shapes a clay bowl from a lump of clay to a finished blue bowl",
+   "state": "done",
+   "events": "clay-bowl.events.json",
+   "happened": "Met on the way: 2 server stops."
+  }
+ ]
+}
